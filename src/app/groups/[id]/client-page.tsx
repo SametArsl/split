@@ -13,7 +13,8 @@ import { useUiStore } from '@/store/ui-store';
 import { ExpenseForm } from '@/components/forms/ExpenseForm';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { formatCurrency, fromCents } from '@/utils/currency';
+import { formatCurrency, fromCents, intlLocale } from '@/utils/currency';
+import { currencySymbol, DEFAULT_CURRENCY } from '@/lib/currencies';
 import { calculateSplit, Balance } from '@/utils/calculateSplit';
 import { addGhostUser, getGroupDetails, removeParticipant, removeExpense, updateExpenseSplits } from '@/app/actions/expense';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -99,7 +100,8 @@ export default function GroupClientPage({
   // What? Calculate debts locally based on fetched expenses
   // Why? Instead of a complex SQL view, we build the balances array and use our pure function `calculateSplit`.
   // We now group everything by currency for Multi-Currency support.
-  const currencies = ['TRY', 'USD', 'EUR'] as const;
+  // Every currency used in this group, the group's own currency first.
+  const currencies = [...new Set<string>([group?.currency || DEFAULT_CURRENCY, ...expenses.map((e: any) => e.currency || DEFAULT_CURRENCY)])];
   
   // balancesMap[currency][participantId] = netBalance
   const balancesMap: Record<string, Record<string, number>> = {};
@@ -109,7 +111,7 @@ export default function GroupClientPage({
   });
 
   expenses.forEach(exp => {
-    const currency = exp.currency || 'TRY';
+    const currency = exp.currency || DEFAULT_CURRENCY;
     if (!balancesMap[currency]) return;
 
     // The payer gets credited (+)
@@ -301,7 +303,7 @@ export default function GroupClientPage({
               )}
             </h1>
             <p className="text-sm text-muted-foreground">
-              {group && new Date(group.created_at).toLocaleDateString(language === 'tr' ? 'tr-TR' : 'en-US', {
+              {group && new Date(group.created_at).toLocaleDateString(intlLocale(language), {
                 year: "numeric",
                 month: "long",
                 day: "numeric",
@@ -363,7 +365,7 @@ export default function GroupClientPage({
               return (
                 <div key={currency} className="space-y-3">
                   <h3 className="text-lg font-bold flex items-center gap-2 border-l-4 border-primary pl-3 py-1 bg-accent/50 text-muted-foreground">
-                    <span className="opacity-70">{currency === 'TRY' ? '₺' : currency === 'USD' ? '$' : '€'}</span>
+                    <span className="opacity-70">{currencySymbol(currency)}</span>
                     {currency} {t('group_details.currency_debts')}
                   </h3>
                   <ul className="space-y-3">
@@ -373,7 +375,7 @@ export default function GroupClientPage({
                       return (
                         <li key={idx} className="flex flex-col sm:flex-row justify-between items-start sm:items-center p-3 bg-danger-light text-destructive rounded-md gap-2 border border-destructive/30">
                           <span className="text-sm sm:text-base"><strong>{fromName}</strong> ➡️ <strong>{toName}</strong> {t('group_details.pays_to')}</span>
-                          <span className="font-bold text-base sm:text-lg">{formatCurrency(tx.amount, language === 'tr' ? 'tr-TR' : 'en-US', currency)}</span>
+                          <span className="font-bold text-base sm:text-lg">{formatCurrency(tx.amount, intlLocale(language), currency)}</span>
                         </li>
                       );
                     })}
@@ -409,7 +411,7 @@ export default function GroupClientPage({
                   </div>
                    <div className="flex items-center justify-between sm:justify-end w-full sm:w-auto gap-4">
                     <div className="font-bold text-lg text-foreground">
-                      {formatCurrency(exp.amount, language === 'tr' ? 'tr-TR' : 'en-US', exp.currency || 'TRY')}
+                      {formatCurrency(exp.amount, intlLocale(language), exp.currency || DEFAULT_CURRENCY)}
                     </div>
                      <div className="flex gap-2">
                     <Popover>
@@ -507,14 +509,14 @@ export default function GroupClientPage({
                   <div className="flex flex-col items-end gap-1">
                     {currencies.map(currency => {
                       const total = expenses
-                        .filter((exp: any) => (exp.currency || 'TRY') === currency)
+                        .filter((exp: any) => (exp.currency || DEFAULT_CURRENCY) === currency)
                         .reduce((sum: number, exp: any) => sum + exp.amount, 0);
                       
                       if (total === 0) return null;
 
                       return (
                         <span key={currency} className="text-lg font-extrabold text-foreground">
-                          {formatCurrency(total, language === 'tr' ? 'tr-TR' : 'en-US', currency)}
+                          {formatCurrency(total, intlLocale(language), currency)}
                         </span>
                       );
                     })}
@@ -535,7 +537,7 @@ export default function GroupClientPage({
               {editingExpense ? t('forms.editing') : t('group_details.new_expense')}
             </DialogTitle>
           </DialogHeader>
-          <ExpenseForm groupId={groupId} participants={participants} isGuest={isGuest} />
+          <ExpenseForm groupId={groupId} participants={participants} isGuest={isGuest} defaultCurrency={group?.currency} />
         </DialogContent>
       </Dialog>
     </div>

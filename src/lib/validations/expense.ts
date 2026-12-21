@@ -1,6 +1,7 @@
 // What? Zod schemas for validating expense inputs from the user.
 // Why? To ensure data integrity, strictly type form inputs, and provide instant UI feedback before hitting the server.
 import * as z from 'zod';
+import { CURRENCY_CODES } from '@/lib/currencies';
 
 // Messages are translation keys; FormMessage shows them in the chosen language.
 
@@ -16,7 +17,7 @@ export const expenseSchema = z.object({
     .positive({ message: "validation.amount_positive" }), 
 
   // Multi-Currency support
-  currency: z.enum(['TRY', 'USD', 'EUR'], {
+  currency: z.string().refine(code => CURRENCY_CODES.includes(code), {
     message: "validation.currency",
   }),
   
@@ -34,7 +35,7 @@ export const expenseSchema = z.object({
 export interface ExpenseFormValues {
   description: string;
   amount: number;
-  currency: 'TRY' | 'USD' | 'EUR';
+  currency: string;
   payerId: string;
   splits?: {
     participantId: string;
