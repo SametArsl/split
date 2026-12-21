@@ -18,7 +18,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { LanguageProvider } from "@/context/language-context";
 
 export const metadata: Metadata = {
-  title: "Split App",
+  title: "FairSplit",
   description: "Hesap & Borç Yönetimi",
 };
 

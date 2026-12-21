@@ -159,7 +159,7 @@ export function ExpenseForm({ groupId, participants, isGuest }: { groupId: strin
             <FormItem>
               <FormLabel className="text-foreground font-semibold">{t('forms.expense_description')}</FormLabel>
               <FormControl>
-                <Input placeholder={t('forms.expense_placeholder')} {...field} className="h-12 rounded-xl bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-blue-500/20" />
+                <Input placeholder={t('forms.expense_placeholder')} {...field} className="h-12 rounded-xl border-border focus:ring-2 focus:ring-primary/20" />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -180,7 +180,7 @@ export function ExpenseForm({ groupId, participants, isGuest }: { groupId: strin
                     placeholder="0.00" 
                     {...field} 
                     onChange={e => field.onChange(parseFloat(e.target.value))} 
-                    className="h-12 rounded-xl bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 text-lg font-bold"
+                    className="h-12 rounded-xl border-border text-lg font-bold"
                   />
                 </FormControl>
                 <FormMessage />
@@ -196,7 +196,7 @@ export function ExpenseForm({ groupId, participants, isGuest }: { groupId: strin
                 <FormLabel className="text-foreground font-semibold">{t('forms.currency')}</FormLabel>
                 <FormControl>
                   <select 
-                    className="flex h-12 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1 text-sm font-bold shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blue-500 dark:text-slate-100" 
+                    className="flex h-12 w-full rounded-xl border border-border bg-input-background px-3 py-1 text-sm font-bold shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary" 
                     {...field}
                   >
                     <option value="TRY">₺ TRY</option>
@@ -218,7 +218,7 @@ export function ExpenseForm({ groupId, participants, isGuest }: { groupId: strin
               <FormLabel className="text-foreground font-semibold">{t('forms.payer')}</FormLabel>
               <FormControl>
                 <select 
-                  className="w-full h-12 px-3 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800 dark:text-slate-100 font-medium" 
+                  className="w-full h-12 px-3 border border-border rounded-xl bg-input-background font-medium" 
                   {...field}
                 >
                   {participants.map(p => (
@@ -234,19 +234,19 @@ export function ExpenseForm({ groupId, participants, isGuest }: { groupId: strin
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <FormLabel className="text-foreground font-semibold flex items-center gap-2">
-              <Users size={16} className="text-blue-500" />
+              <Users size={16} className="text-link" />
               {t('forms.who_will_pay')}
             </FormLabel>
             <button 
               type="button"
               onClick={() => setSelectedParticipants(participants.map(p => p.id))}
-              className="text-xs font-bold text-blue-600 hover:text-blue-700 dark:text-blue-400"
+              className="text-xs font-bold text-link hover:text-link"
             >
               {t('common.select_all')}
             </button>
           </div>
           
-          <div className="grid grid-cols-2 gap-2 max-h-[160px] overflow-y-auto p-1 scrollbar-hide border border-slate-100 dark:border-slate-800 rounded-2xl bg-slate-50/50 dark:bg-slate-900/50">
+          <div className="grid grid-cols-2 gap-2 max-h-[160px] overflow-y-auto p-1 scrollbar-hide border border-border rounded-2xl bg-muted/50">
             {participants.map(p => {
               const isSelected = selectedParticipants.includes(p.id);
               return (
@@ -256,7 +256,7 @@ export function ExpenseForm({ groupId, participants, isGuest }: { groupId: strin
                   className={cn(
                     "flex items-center gap-3 px-3 py-2.5 rounded-xl border transition-all cursor-pointer group",
                     isSelected
-                      ? "bg-white dark:bg-slate-800 border-blue-200 dark:border-blue-800 shadow-sm"
+                      ? "bg-card border-primary shadow-sm"
                       : "bg-transparent border-transparent opacity-60 hover:opacity-100"
                   )}
                 >
@@ -264,7 +264,7 @@ export function ExpenseForm({ groupId, participants, isGuest }: { groupId: strin
                     id={`form-participant-${p.id}`}
                     checked={isSelected}
                     onCheckedChange={() => toggleParticipant(p.id)}
-                    className="rounded-md h-4 w-4 data-[state=checked]:bg-blue-600 data-[state=checked]:border-blue-600"
+                    className="rounded-md h-4 w-4 data-[state=checked]:bg-primary data-[state=checked]:border-primary"
                   />
                   <span className={cn(
                     "text-sm font-medium truncate",
@@ -280,7 +280,7 @@ export function ExpenseForm({ groupId, participants, isGuest }: { groupId: strin
 
         <Button 
           type="submit" 
-          className="w-full h-14 rounded-2xl text-lg font-bold shadow-xl shadow-blue-500/20 hover:shadow-blue-500/30 transition-all active:scale-[0.98] mt-2" 
+          className="w-full h-14 rounded-2xl text-lg font-bold shadow-xl shadow-primary/20 hover:shadow-primary/30 transition-all active:scale-[0.98] mt-2" 
           disabled={isPending}
         >
           {isPending 

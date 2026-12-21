@@ -31,11 +31,11 @@ function LoginContent() {
         <form className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="email" className="text-foreground">{t('auth.email')}</Label>
-            <Input id="email" name="email" type="email" required className="dark:bg-slate-800 dark:border-slate-700" />
+            <Input id="email" name="email" type="email" required />
           </div>
           <div className="space-y-2">
             <Label htmlFor="password" className="text-foreground">{t('auth.password')}</Label>
-            <Input id="password" name="password" type="password" required className="dark:bg-slate-800 dark:border-slate-700" />
+            <Input id="password" name="password" type="password" required />
           </div>
           
           <div className="pt-4">
@@ -43,7 +43,7 @@ function LoginContent() {
           </div>
           
           <div className="text-center text-sm pt-2">
-            <span className="text-muted-foreground">{t('auth.no_account')}</span> <Link href="/register" className="text-blue-600 dark:text-blue-400 hover:underline">{t('auth.register')}</Link>
+            <span className="text-muted-foreground">{t('auth.no_account')}</span> <Link href="/register" className="text-link hover:underline">{t('auth.register')}</Link>
           </div>
         </form>
       </div>

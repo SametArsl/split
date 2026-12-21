@@ -58,32 +58,32 @@ export function GroupsClientPage({ initialGroups, isGuest }: { initialGroups: an
     <div className="mb-10 lg:mb-12 animate-in fade-in slide-in-from-bottom-4 duration-500">
       {title && (
         <div className="flex items-center gap-3 mb-6 px-1">
-          <div className="p-2 rounded-xl bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400">
+          <div className="p-2 rounded-xl bg-accent text-link">
             {icon}
           </div>
           <h2 className="text-xl font-bold tracking-tight text-foreground">{title}</h2>
-          <div className="h-px flex-1 bg-gradient-to-r from-slate-200 dark:from-slate-800 to-transparent ml-2" />
+          <div className="h-px flex-1 bg-gradient-to-r from-border to-transparent ml-2" />
         </div>
       )}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
         {groupList.map((group) => (
           <Link key={group.id} href={`/groups/${group.id}`} className="group relative">
-            <Card className="hover:shadow-2xl hover:shadow-blue-500/5 hover:-translate-y-1.5 transition-all duration-300 cursor-pointer h-full bg-card dark:bg-slate-900 border-slate-200 dark:border-slate-800 rounded-[2rem] overflow-hidden group-hover:border-blue-500/50">
+            <Card className="hover:shadow-2xl hover:shadow-primary/5 hover:-translate-y-1.5 transition-all duration-300 cursor-pointer h-full bg-card border-border rounded-[2rem] overflow-hidden group-hover:border-primary/50">
               <CardHeader className="p-6">
                 <div className="flex justify-between items-start mb-4">
-                  <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 group-hover:bg-blue-50 dark:group-hover:bg-blue-900/20 transition-colors">
-                    <Calendar className="h-5 w-5 text-slate-400 group-hover:text-blue-500 transition-colors" />
+                  <div className="p-3 rounded-2xl bg-muted group-hover:bg-accent transition-colors">
+                    <Calendar className="h-5 w-5 text-muted-foreground group-hover:text-link transition-colors" />
                   </div>
                   <Button
                     variant="ghost"
                     size="icon"
                     onClick={(e) => handleDelete(e, group.id)}
-                    className="h-9 w-9 text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 rounded-xl transition-all opacity-0 group-hover:opacity-100 focus:opacity-100"
+                    className="h-9 w-9 text-muted-foreground hover:text-destructive hover:bg-danger-light rounded-xl transition-all opacity-0 group-hover:opacity-100 focus:opacity-100"
                   >
                     <Trash2 className="h-4 w-4" />
                   </Button>
                 </div>
-                <CardTitle className="text-xl font-bold text-card-foreground mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-tight">
+                <CardTitle className="text-xl font-bold text-card-foreground mb-2 group-hover:text-link transition-colors leading-tight">
                   {group.name}
                 </CardTitle>
                 <CardDescription className="flex items-center gap-2 text-muted-foreground font-medium text-xs">
@@ -95,7 +95,7 @@ export function GroupsClientPage({ initialGroups, isGuest }: { initialGroups: an
                   })}
                 </CardDescription>
               </CardHeader>
-              <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-blue-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
             </Card>
           </Link>
         ))}
@@ -105,12 +105,12 @@ export function GroupsClientPage({ initialGroups, isGuest }: { initialGroups: an
 
   return (
     <div className="container max-w-6xl mx-auto py-8 px-4 sm:py-12 min-h-screen">
-      <div className="flex flex-col sm:flex-row items-center justify-between mb-12 gap-6 bg-slate-50/50 dark:bg-slate-900/50 p-6 sm:p-8 rounded-[2.5rem] border border-slate-200 dark:border-slate-800 backdrop-blur-sm">
+      <div className="flex flex-col sm:flex-row items-center justify-between mb-12 gap-6 bg-muted/50 p-6 sm:p-8 rounded-[2.5rem] border border-border backdrop-blur-sm">
         <div className="text-center sm:text-left">
           <h1 className="text-4xl font-extrabold tracking-tight text-foreground flex flex-col sm:flex-row items-center gap-3">
             {t('groups.title')}
             {isGuest && (
-              <span className="text-xs font-bold px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 ring-2 ring-blue-500/10">
+              <span className="text-xs font-bold px-3 py-1 rounded-full bg-accent text-link ring-2 ring-primary/10">
                 GUEST
               </span>
             )}
@@ -125,8 +125,8 @@ export function GroupsClientPage({ initialGroups, isGuest }: { initialGroups: an
       </div>
 
       {groups.length === 0 ? (
-        <div className="text-center py-20 sm:py-32 border-2 border-dashed rounded-[3rem] bg-slate-50/20 dark:bg-slate-900/20 border-slate-200 dark:border-slate-800 animate-in zoom-in-95 duration-500">
-           <div className="inline-flex p-6 rounded-[2rem] bg-slate-100 dark:bg-slate-800 mb-6 text-slate-400">
+        <div className="text-center py-20 sm:py-32 border-2 border-dashed rounded-[3rem] bg-muted/20 border-border animate-in zoom-in-95 duration-500">
+           <div className="inline-flex p-6 rounded-[2rem] bg-muted mb-6 text-muted-foreground">
              <LayoutGrid className="h-10 w-10" />
            </div>
           <h3 className="text-xl font-bold text-foreground mb-2">{t('groups.no_groups')}</h3>

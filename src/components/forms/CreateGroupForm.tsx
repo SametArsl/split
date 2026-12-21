@@ -78,7 +78,7 @@ export function CreateGroupForm({ onSuccess, isGuest }: CreateGroupFormProps) {
             <FormItem>
               <FormLabel className="text-foreground">{t('forms.group_name')}</FormLabel>
               <FormControl>
-                <Input placeholder={t('forms.group_placeholder')} {...field} className="dark:bg-slate-800 dark:border-slate-700 dark:text-slate-100" />
+                <Input placeholder={t('forms.group_placeholder')} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
