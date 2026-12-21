@@ -8,6 +8,8 @@ import { headers } from 'next/headers';
 import { Button } from '@/components/ui/button';
 import { appStoreUrl, INVITE_TOKEN, openInAppUrl, playStoreUrl } from '@/lib/app-links';
 import { CopyCode } from './copy-code';
+import { WebJoin } from './web-join';
+import { createServer } from '@/lib/supabase-server';
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getServerT();
@@ -17,6 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function JoinPage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
   const { t } = await getServerT();
+  const { data: { user } } = await (await createServer()).auth.getUser();
   const ua = ((await headers()).get('user-agent') ?? '').toLowerCase();
   const isAndroid = ua.includes('android');
   const isIOS = /iphone|ipad|ipod/.test(ua);
@@ -57,6 +60,8 @@ export default async function JoinPage({ params }: { params: Promise<{ token: st
           <a href={openInAppUrl(token)}>{t('join.open_in_app')}</a>
         </Button>
       </div>
+
+      <WebJoin token={token} signedIn={!!user} />
 
       <div className="space-y-2">
         <p className="text-sm text-muted-foreground">

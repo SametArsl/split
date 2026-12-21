@@ -4,7 +4,9 @@
         "fullname_placeholder": "ex. Alex",
         "verify_title": "Verifique seu e-mail",
         "verify_text": "Enviamos um e-mail de verificação. Toque no link para ativar sua conta. Se não encontrar, verifique a pasta de spam.",
-        "verify_back": "Voltar ao login"
+        "verify_back": "Voltar ao login",
+        "guest_badge": "Convidado",
+        "invite_hint": "Envie este link aos seus amigos. Ele abre o app se tiverem, ou este site se não tiverem."
     },
     "join": {
         "invalid_title": "Convite inválido",
@@ -15,7 +17,10 @@
         "app_store": "Baixar na App Store",
         "ios_soon": "O app para iPhone chega em breve à App Store.",
         "open_in_app": "Tenho o app, abrir",
-        "code_hint": "Se o app não abrir, copie este código e cole na tela Escanear do app:"
+        "code_hint": "Se o app não abrir, copie este código e cole na tela Escanear do app:",
+        "web_section": "Ou continue na web",
+        "web_join": "Entrar pela web",
+        "web_login": "Entre para participar"
     },
     "validation": {
         "group_name_min": "O nome do grupo deve ter pelo menos 3 caracteres.",

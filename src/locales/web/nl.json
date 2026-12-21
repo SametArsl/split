@@ -4,7 +4,9 @@
         "fullname_placeholder": "bijv. Alex",
         "verify_title": "Bevestig je e-mail",
         "verify_text": "We hebben je een bevestigingsmail gestuurd. Tik op de link erin om je account te activeren. Zie je hem niet, kijk dan in je spammap.",
-        "verify_back": "Terug naar inloggen"
+        "verify_back": "Terug naar inloggen",
+        "guest_badge": "Gast",
+        "invite_hint": "Stuur deze link naar je vrienden. Hij opent de app als ze die hebben, anders deze website."
     },
     "join": {
         "invalid_title": "Ongeldige uitnodiging",
@@ -15,7 +17,10 @@
         "app_store": "Download in de App Store",
         "ios_soon": "De iPhone-app komt binnenkort in de App Store.",
         "open_in_app": "Ik heb de app, openen",
-        "code_hint": "Opent de app niet? Kopieer deze code en plak hem in het scherm Scannen van de app:"
+        "code_hint": "Opent de app niet? Kopieer deze code en plak hem in het scherm Scannen van de app:",
+        "web_section": "Of ga verder op het web",
+        "web_join": "Deelnemen via het web",
+        "web_login": "Log in om deel te nemen"
     },
     "validation": {
         "group_name_min": "De groepsnaam moet minstens 3 tekens hebben.",

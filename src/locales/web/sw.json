@@ -4,7 +4,9 @@
         "fullname_placeholder": "mf. Juma",
         "verify_title": "Thibitisha barua pepe yako",
         "verify_text": "Tumekutumia barua pepe ya uthibitisho. Gusa kiungo ndani yake ili kuwasha akaunti yako. Usipoiona, angalia folda ya barua taka.",
-        "verify_back": "Rudi kwenye kuingia"
+        "verify_back": "Rudi kwenye kuingia",
+        "guest_badge": "Mgeni",
+        "invite_hint": "Tuma kiungo hiki kwa marafiki zako. Kinafungua programu kama wanayo, la sivyo tovuti hii."
     },
     "join": {
         "invalid_title": "Mwaliko si sahihi",
@@ -15,7 +17,10 @@
         "app_store": "Pakua kwenye App Store",
         "ios_soon": "Programu ya iPhone inakuja hivi karibuni kwenye App Store.",
         "open_in_app": "Nina programu, ifungue",
-        "code_hint": "Programu isipofunguka, nakili msimbo huu na uubandike kwenye skrini ya Changanua ya programu:"
+        "code_hint": "Programu isipofunguka, nakili msimbo huu na uubandike kwenye skrini ya Changanua ya programu:",
+        "web_section": "Au endelea kwenye wavuti",
+        "web_join": "Jiunge kwenye wavuti",
+        "web_login": "Ingia ili ujiunge"
     },
     "validation": {
         "group_name_min": "Jina la kikundi lazima liwe na herufi 3 au zaidi.",

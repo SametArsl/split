@@ -10,6 +10,8 @@ import { guestStorage } from '@/lib/guest-storage'
 import { deleteGroup } from '@/app/actions/group'
 import { Trash2, Calendar, Clock, Archive } from 'lucide-react'
 import { toast } from '@/components/ui/toaster'
+import { confirmAction } from '@/components/ui/confirm-dialog'
+import { PendingInviteJoin } from '@/components/group/pending-invite-join'
 import { intlLocale } from '@/utils/currency'
 
 export function GroupsClientPage({ initialGroups, isGuest }: { initialGroups: any[], isGuest: boolean }) {
@@ -26,7 +28,8 @@ export function GroupsClientPage({ initialGroups, isGuest }: { initialGroups: an
     e.preventDefault()
     e.stopPropagation()
     
-    if (!window.confirm(t('common.confirm_delete_group'))) return
+    const ok = await confirmAction({ title: t('common.confirm_delete_group'), confirmLabel: t('common.delete'), destructive: true })
+    if (!ok) return
 
     if (isGuest) {
       guestStorage.deleteGroup(groupId)
@@ -41,23 +44,14 @@ export function GroupsClientPage({ initialGroups, isGuest }: { initialGroups: an
     }
   }
 
-  const { activeGroups, pastGroups } = useMemo(() => {
-    const oneMonthAgo = new Date()
-    oneMonthAgo.setMonth(oneMonthAgo.getMonth() - 1)
+  // Closed groups (archived by their creator) are listed apart and don't count towards the 5 active groups.
+  const { activeGroups, closedGroups } = useMemo(() => ({
+    activeGroups: groups.filter(g => !g.archived_at),
+    closedGroups: groups.filter(g => !!g.archived_at),
+  }), [groups])
 
-    return groups.reduce((acc, group) => {
-      const createdAt = new Date(group.created_at)
-      if (createdAt > oneMonthAgo) {
-        acc.activeGroups.push(group)
-      } else {
-        acc.pastGroups.push(group)
-      }
-      return acc
-    }, { activeGroups: [] as any[], pastGroups: [] as any[] })
-  }, [groups])
-
-  const renderGroupList = (groupList: any[], title?: string, icon?: React.ReactNode) => (
-    <div className="mb-10 lg:mb-12 animate-in fade-in slide-in-from-bottom-4 duration-500">
+  const renderGroupList = (groupList: any[], title?: string, icon?: React.ReactNode, dimmed?: boolean) => (
+    <div className={`mb-10 lg:mb-12 animate-in fade-in slide-in-from-bottom-4 duration-500 ${dimmed ? 'opacity-60' : ''}`}>
       {title && (
         <div className="flex items-center gap-3 mb-6 px-1">
           <div className="p-2 rounded-xl bg-accent text-link">
@@ -107,13 +101,14 @@ export function GroupsClientPage({ initialGroups, isGuest }: { initialGroups: an
 
   return (
     <div className="container max-w-6xl mx-auto py-8 px-4 sm:py-12 min-h-screen">
+      {!isGuest && <PendingInviteJoin />}
       <div className="flex flex-col sm:flex-row items-center justify-between mb-12 gap-6 bg-muted/50 p-6 sm:p-8 rounded-[2.5rem] border border-border backdrop-blur-sm">
         <div className="text-center sm:text-left">
           <h1 className="text-4xl font-extrabold tracking-tight text-foreground flex flex-col sm:flex-row items-center gap-3">
             {t('groups.title')}
             {isGuest && (
               <span className="text-xs font-bold px-3 py-1 rounded-full bg-accent text-link ring-2 ring-primary/10">
-                GUEST
+                {t('web.guest_badge')}
               </span>
             )}
           </h1>
@@ -139,7 +134,7 @@ export function GroupsClientPage({ initialGroups, isGuest }: { initialGroups: an
       ) : (
         <>
           {activeGroups.length > 0 && renderGroupList(activeGroups)}
-          {pastGroups.length > 0 && renderGroupList(pastGroups, t('groups.past_groups'), <Archive className="h-5 w-5" />)}
+          {closedGroups.length > 0 && renderGroupList(closedGroups, t('groups.closed_groups'), <Archive className="h-5 w-5" />, true)}
         </>
       )}
     </div>

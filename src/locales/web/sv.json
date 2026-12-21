@@ -4,7 +4,9 @@
         "fullname_placeholder": "t.ex. Alex",
         "verify_title": "Bekräfta din e-post",
         "verify_text": "Vi har skickat ett bekräftelsemejl. Tryck på länken i det för att aktivera ditt konto. Hittar du det inte, titta i skräpposten.",
-        "verify_back": "Tillbaka till inloggning"
+        "verify_back": "Tillbaka till inloggning",
+        "guest_badge": "Gäst",
+        "invite_hint": "Skicka länken till dina vänner. Den öppnar appen om de har den, annars den här webbplatsen."
     },
     "join": {
         "invalid_title": "Ogiltig inbjudan",
@@ -15,7 +17,10 @@
         "app_store": "Hämta i App Store",
         "ios_soon": "iPhone-appen kommer snart till App Store.",
         "open_in_app": "Jag har appen, öppna",
-        "code_hint": "Om appen inte öppnas, kopiera koden och klistra in den på appens Skanna-skärm:"
+        "code_hint": "Om appen inte öppnas, kopiera koden och klistra in den på appens Skanna-skärm:",
+        "web_section": "Eller fortsätt på webben",
+        "web_join": "Gå med via webben",
+        "web_login": "Logga in för att gå med"
     },
     "validation": {
         "group_name_min": "Gruppnamnet måste ha minst 3 tecken.",
