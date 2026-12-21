@@ -5,6 +5,7 @@
 import { createServer } from '@/lib/supabase-server';
 import { groupSchema } from '@/lib/validations/group';
 import { revalidatePath } from 'next/cache';
+import { errorKey } from '@/lib/errors';
 
 export async function createGroup(data: { name: string }) {
   const supabase = await createServer();
@@ -20,7 +21,7 @@ export async function createGroup(data: { name: string }) {
   // Why? We need to assign `created_by` and automatically add them as a participant.
   const { data: { user }, error: authError } = await supabase.auth.getUser();
   if (authError || !user) {
-    return { error: 'errors.auth_required' };
+    return { error: errorKey(authError, 'errors.auth_required') };
   }
 
   // What? Insert the new group into the database.
@@ -35,7 +36,7 @@ export async function createGroup(data: { name: string }) {
 
   if (groupError) {
     console.error('Group Creation DB Error:', groupError);
-    return { error: 'errors.group_create_error' };
+    return { error: errorKey(groupError, 'errors.group_create_error') };
   }
 
   // What? Add the creator as the first participant of the group.
@@ -53,7 +54,7 @@ export async function createGroup(data: { name: string }) {
 
   if (participantError) {
     console.error('Participant Creation DB Error:', participantError);
-    return { error: 'errors.member_add_error' };
+    return { error: errorKey(participantError, 'errors.member_add_error') };
   }
 
   // What? Instruct Next.js to clear the cache for the groups page.
@@ -99,7 +100,7 @@ export async function deleteGroup(groupId: string) {
 
   if (error) {
     console.error('Group Deletion Error:', error);
-    return { error: 'errors.group_delete_error' };
+    return { error: errorKey(error, 'errors.group_delete_error') };
   }
 
   // If count is null or 0, it means no group was deleted (possibly didn't exist or RLS blocked it)

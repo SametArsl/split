@@ -1,0 +1,34 @@
+{
+    "web": {
+        "theme_toggle": "Badilisha mandhari",
+        "fullname_placeholder": "mf. Juma",
+        "verify_title": "Thibitisha barua pepe yako",
+        "verify_text": "Tumekutumia barua pepe ya uthibitisho. Gusa kiungo ndani yake ili kuwasha akaunti yako. Usipoiona, angalia folda ya barua taka.",
+        "verify_back": "Rudi kwenye kuingia"
+    },
+    "join": {
+        "invalid_title": "Mwaliko si sahihi",
+        "invalid_text": "Kiungo hiki cha mwaliko hakikutambuliwa. Omba kiungo kipya kwa aliyeunda kikundi.",
+        "title": "Umealikwa kwenye kikundi cha FairSplit",
+        "subtitle": "Pakua programu, kisha ingia au jisajili, na utajiunga na kikundi moja kwa moja.",
+        "google_play": "Ipate kwenye Google Play",
+        "app_store": "Pakua kwenye App Store",
+        "ios_soon": "Programu ya iPhone inakuja hivi karibuni kwenye App Store.",
+        "open_in_app": "Nina programu, ifungue",
+        "code_hint": "Programu isipofunguka, nakili msimbo huu na uubandike kwenye skrini ya Changanua ya programu:"
+    },
+    "validation": {
+        "group_name_min": "Jina la kikundi lazima liwe na herufi 3 au zaidi.",
+        "group_name_max": "Jina la kikundi linaweza kuwa na herufi 30 zaidi.",
+        "description_min": "Maelezo lazima yawe na herufi 2 au zaidi.",
+        "description_max": "Maelezo ni marefu mno.",
+        "amount_invalid": "Weka kiasi sahihi.",
+        "amount_positive": "Kiasi lazima kiwe zaidi ya 0.",
+        "currency": "Chagua sarafu sahihi.",
+        "payer": "Chagua aliyelipa."
+    },
+    "errors": {
+        "at_least_one_participant": "Chagua angalau mtu mmoja wa kugawana naye.",
+        "unknown": "Hitilafu imetokea. Tafadhali jaribu tena."
+    }
+}

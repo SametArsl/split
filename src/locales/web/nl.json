@@ -1,0 +1,34 @@
+{
+    "web": {
+        "theme_toggle": "Thema wijzigen",
+        "fullname_placeholder": "bijv. Alex",
+        "verify_title": "Bevestig je e-mail",
+        "verify_text": "We hebben je een bevestigingsmail gestuurd. Tik op de link erin om je account te activeren. Zie je hem niet, kijk dan in je spammap.",
+        "verify_back": "Terug naar inloggen"
+    },
+    "join": {
+        "invalid_title": "Ongeldige uitnodiging",
+        "invalid_text": "Deze uitnodigingslink wordt niet herkend. Vraag de maker van de groep om een nieuwe link.",
+        "title": "Je bent uitgenodigd voor een FairSplit-groep",
+        "subtitle": "Download de app, log in of registreer je, en je wordt automatisch lid van de groep.",
+        "google_play": "Ontdek het op Google Play",
+        "app_store": "Download in de App Store",
+        "ios_soon": "De iPhone-app komt binnenkort in de App Store.",
+        "open_in_app": "Ik heb de app, openen",
+        "code_hint": "Opent de app niet? Kopieer deze code en plak hem in het scherm Scannen van de app:"
+    },
+    "validation": {
+        "group_name_min": "De groepsnaam moet minstens 3 tekens hebben.",
+        "group_name_max": "De groepsnaam mag maximaal 30 tekens hebben.",
+        "description_min": "De omschrijving moet minstens 2 tekens hebben.",
+        "description_max": "De omschrijving is te lang.",
+        "amount_invalid": "Voer een geldig bedrag in.",
+        "amount_positive": "Het bedrag moet groter zijn dan 0.",
+        "currency": "Kies een geldige valuta.",
+        "payer": "Kies wie er betaald heeft."
+    },
+    "errors": {
+        "at_least_one_participant": "Kies minstens één persoon om mee te delen.",
+        "unknown": "Er ging iets mis. Probeer het opnieuw."
+    }
+}

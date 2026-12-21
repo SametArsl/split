@@ -1,0 +1,34 @@
+{
+    "web": {
+        "theme_toggle": "Đổi giao diện",
+        "fullname_placeholder": "vd: Minh",
+        "verify_title": "Xác minh email của bạn",
+        "verify_text": "Chúng tôi đã gửi cho bạn email xác minh. Hãy nhấn vào liên kết trong đó để kích hoạt tài khoản. Nếu không thấy, hãy kiểm tra thư mục spam.",
+        "verify_back": "Quay lại đăng nhập"
+    },
+    "join": {
+        "invalid_title": "Lời mời không hợp lệ",
+        "invalid_text": "Không nhận dạng được liên kết mời này. Hãy xin người tạo nhóm một liên kết mới.",
+        "title": "Bạn được mời vào một nhóm FairSplit",
+        "subtitle": "Tải ứng dụng, sau đó đăng nhập hoặc đăng ký, bạn sẽ tự động tham gia nhóm.",
+        "google_play": "Tải trên Google Play",
+        "app_store": "Tải về trên App Store",
+        "ios_soon": "Ứng dụng iPhone sắp có trên App Store.",
+        "open_in_app": "Tôi đã có ứng dụng, mở",
+        "code_hint": "Nếu ứng dụng không mở, hãy sao chép mã này và dán vào màn hình Quét của ứng dụng:"
+    },
+    "validation": {
+        "group_name_min": "Tên nhóm phải có ít nhất 3 ký tự.",
+        "group_name_max": "Tên nhóm tối đa 30 ký tự.",
+        "description_min": "Mô tả phải có ít nhất 2 ký tự.",
+        "description_max": "Mô tả quá dài.",
+        "amount_invalid": "Nhập số tiền hợp lệ.",
+        "amount_positive": "Số tiền phải lớn hơn 0.",
+        "currency": "Chọn một loại tiền hợp lệ.",
+        "payer": "Chọn người đã trả."
+    },
+    "errors": {
+        "at_least_one_participant": "Chọn ít nhất một người để chia.",
+        "unknown": "Đã xảy ra lỗi. Vui lòng thử lại."
+    }
+}

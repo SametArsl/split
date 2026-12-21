@@ -16,13 +16,16 @@ const geistMono = Geist_Mono({
 import { Providers } from "@/components/providers/query-provider";
 import { ThemeProvider } from "@/components/theme-provider";
 import { LanguageProvider } from "@/context/language-context";
+import { getServerLanguage } from "@/lib/i18n-server";
+import { isRtl, loadMessages } from "@/lib/i18n";
 
 export const metadata: Metadata = {
   title: "FairSplit",
-  description: "Hesap & Borç Yönetimi",
+  description: "Split bills with friends and see who owes whom.",
 };
 
 import { Navbar } from "@/components/ui/navbar";
+import { Toaster } from "@/components/ui/toaster";
 import { createServer } from "@/lib/supabase-server";
 
 export default async function RootLayout({
@@ -32,9 +35,11 @@ export default async function RootLayout({
 }>) {
   const supabase = await createServer();
   const { data: { user } } = await supabase.auth.getUser();
+  const language = await getServerLanguage();
+  const messages = await loadMessages(language);
 
   return (
-    <html lang="tr" suppressHydrationWarning>
+    <html lang={language} dir={isRtl(language) ? "rtl" : "ltr"} suppressHydrationWarning>
       <body
         className={`${plusJakartaSans.variable} ${geistMono.variable} antialiased min-h-screen bg-background text-foreground`}
       >
@@ -44,10 +49,11 @@ export default async function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <LanguageProvider>
+          <LanguageProvider initialLanguage={language} initialMessages={messages}>
             <Providers>
               <Navbar user={user} />
               <main>{children}</main>
+              <Toaster />
             </Providers>
           </LanguageProvider>
         </ThemeProvider>

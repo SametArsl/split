@@ -1,0 +1,34 @@
+{
+    "web": {
+        "theme_toggle": "テーマを切り替え",
+        "fullname_placeholder": "例：たろう",
+        "verify_title": "メールアドレスを確認してください",
+        "verify_text": "確認メールを送信しました。メール内のリンクをタップしてアカウントを有効にしてください。見つからない場合は迷惑メールフォルダを確認してください。",
+        "verify_back": "ログインに戻る"
+    },
+    "join": {
+        "invalid_title": "無効な招待",
+        "invalid_text": "この招待リンクを認識できませんでした。グループの作成者に新しいリンクを依頼してください。",
+        "title": "FairSplit のグループに招待されました",
+        "subtitle": "アプリをダウンロードしてログインまたは登録すると、自動でグループに参加します。",
+        "google_play": "Google Play で手に入れよう",
+        "app_store": "App Store からダウンロード",
+        "ios_soon": "iPhone アプリはまもなく App Store で公開されます。",
+        "open_in_app": "アプリを持っているので開く",
+        "code_hint": "アプリが開かない場合は、このコードをコピーしてアプリのスキャン画面に貼り付けてください："
+    },
+    "validation": {
+        "group_name_min": "グループ名は3文字以上で入力してください。",
+        "group_name_max": "グループ名は30文字以内で入力してください。",
+        "description_min": "説明は2文字以上で入力してください。",
+        "description_max": "説明が長すぎます。",
+        "amount_invalid": "有効な金額を入力してください。",
+        "amount_positive": "金額は0より大きくしてください。",
+        "currency": "有効な通貨を選んでください。",
+        "payer": "支払った人を選んでください。"
+    },
+    "errors": {
+        "at_least_one_participant": "割り勘する人を少なくとも1人選んでください。",
+        "unknown": "問題が発生しました。もう一度お試しください。"
+    }
+}

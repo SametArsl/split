@@ -2,23 +2,25 @@
 // Why? To ensure data integrity, strictly type form inputs, and provide instant UI feedback before hitting the server.
 import * as z from 'zod';
 
+// Messages are translation keys; FormMessage shows them in the chosen language.
+
 export const expenseSchema = z.object({
   description: z
     .string()
-    .min(2, { message: "Açıklama en az 2 karakter olmalıdır." })
-    .max(50, { message: "Açıklama çok uzun." }),
+    .min(2, { message: "validation.description_min" })
+    .max(50, { message: "validation.description_max" }),
   
   // Note: App user inputs a decimal (e.g., 930.50). We will convert this to cents before saving to DB.
   amount: z
-    .number({ message: "Geçerli bir tutar giriniz." })
-    .positive({ message: "Tutar 0'dan büyük olmalıdır." }), 
+    .number({ message: "validation.amount_invalid" })
+    .positive({ message: "validation.amount_positive" }), 
 
   // Multi-Currency support
   currency: z.enum(['TRY', 'USD', 'EUR'], {
-    message: "Lütfen geçerli bir para birimi seçin.",
+    message: "validation.currency",
   }),
   
-  payerId: z.string().min(1, { message: "Lütfen bir ödeyen seçin." }),
+  payerId: z.string().min(1, { message: "validation.payer" }),
   
   // What? Array of specific participants and how much they owe.
   // Why? To support custom scenarios where an expense is NOT split equally among everyone (e.g., "I ate the burger, you just had fries").

@@ -1,0 +1,34 @@
+{
+    "web": {
+        "theme_toggle": "Mudar tema",
+        "fullname_placeholder": "ex. Alex",
+        "verify_title": "Verifique seu e-mail",
+        "verify_text": "Enviamos um e-mail de verificação. Toque no link para ativar sua conta. Se não encontrar, verifique a pasta de spam.",
+        "verify_back": "Voltar ao login"
+    },
+    "join": {
+        "invalid_title": "Convite inválido",
+        "invalid_text": "Este link de convite não foi reconhecido. Peça um novo link a quem criou o grupo.",
+        "title": "Você foi convidado para um grupo do FairSplit",
+        "subtitle": "Baixe o app, entre ou cadastre-se e você entrará no grupo automaticamente.",
+        "google_play": "Disponível no Google Play",
+        "app_store": "Baixar na App Store",
+        "ios_soon": "O app para iPhone chega em breve à App Store.",
+        "open_in_app": "Tenho o app, abrir",
+        "code_hint": "Se o app não abrir, copie este código e cole na tela Escanear do app:"
+    },
+    "validation": {
+        "group_name_min": "O nome do grupo deve ter pelo menos 3 caracteres.",
+        "group_name_max": "O nome do grupo pode ter no máximo 30 caracteres.",
+        "description_min": "A descrição deve ter pelo menos 2 caracteres.",
+        "description_max": "A descrição é muito longa.",
+        "amount_invalid": "Insira um valor válido.",
+        "amount_positive": "O valor deve ser maior que 0.",
+        "currency": "Escolha uma moeda válida.",
+        "payer": "Escolha quem pagou."
+    },
+    "errors": {
+        "at_least_one_participant": "Escolha pelo menos uma pessoa para dividir.",
+        "unknown": "Algo deu errado. Tente novamente."
+    }
+}

@@ -1,63 +1,60 @@
 "use client"
 
-import React, { createContext, useContext, useState, useEffect } from 'react'
-import tr from '@/locales/tr.json'
-import en from '@/locales/en.json'
-import de from '@/locales/de.json'
-import es from '@/locales/es.json'
-
-type Language = 'tr' | 'en' | 'de' | 'es'
-type Translations = typeof tr
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import {
+  EN_MESSAGES, isLanguage, isRtl, LANG_COOKIE, loadMessages, makeTranslator, pickLanguage,
+  type Language, type Messages, type TranslateFn,
+} from '@/lib/i18n'
 
 interface LanguageContextType {
   language: Language
   setLanguage: (lang: Language) => void
-  t: (key: string) => string
+  t: TranslateFn
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined)
 
-const translations: Record<Language, any> = { tr, en, de, es }
+const STORAGE_KEY = 'lang'
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguageState] = useState<Language>('tr')
-  const [mounted, setMounted] = useState(false)
+function applyDocumentLanguage(lang: Language) {
+  document.documentElement.lang = lang
+  document.documentElement.dir = isRtl(lang) ? 'rtl' : 'ltr'
+  // A year; read by the server so server-rendered pages use the same language.
+  document.cookie = `${LANG_COOKIE}=${lang}; path=/; max-age=31536000; samesite=lax`
+}
 
-  useEffect(() => {
-    const savedLang = localStorage.getItem('lang') as Language
-    
-    if (savedLang && ['tr', 'en', 'de', 'es'].includes(savedLang)) {
-      setLanguageState(savedLang)
-    } else {
-      // Auto-detect browser language
-      const browserLang = navigator.language.split('-')[0] as Language
-      if (['tr', 'en', 'de', 'es'].includes(browserLang)) {
-        setLanguageState(browserLang)
-      } else {
-        setLanguageState('en') // Default fallback for international guests
-      }
+export function LanguageProvider({ initialLanguage = 'en', initialMessages = EN_MESSAGES, children }: {
+  initialLanguage?: Language
+  initialMessages?: Messages
+  children: React.ReactNode
+}) {
+  // The server already rendered in initialLanguage (from the cookie or the browser's Accept-Language), so the first paint is in the right language.
+  const [language, setLanguageState] = useState<Language>(initialLanguage)
+  const [messages, setMessages] = useState<Messages>(initialMessages)
+
+  const activate = useCallback(async (lang: Language) => {
+    setLanguageState(lang)
+    applyDocumentLanguage(lang)
+    try {
+      setMessages(await loadMessages(lang))
+    } catch {
+      setMessages(EN_MESSAGES)
     }
-    setMounted(true)
   }, [])
 
-  const setLanguage = (lang: Language) => {
-    setLanguageState(lang)
-    localStorage.setItem('lang', lang)
-  }
+  useEffect(() => {
+    const saved = localStorage.getItem(STORAGE_KEY)
+    const lang = isLanguage(saved) ? saved : (pickLanguage(navigator.languages ?? [navigator.language]) ?? initialLanguage)
+    if (lang === initialLanguage) applyDocumentLanguage(lang)
+    else void activate(lang)
+  }, [activate, initialLanguage])
 
-  const t = (path: string) => {
-    const keys = path.split('.')
-    let current = translations[language]
-    
-    for (const key of keys) {
-      if (current[key] === undefined) {
-        return path // Fallback to key if not found
-      }
-      current = current[key]
-    }
-    
-    return current as string
-  }
+  const setLanguage = useCallback((lang: Language) => {
+    localStorage.setItem(STORAGE_KEY, lang)
+    void activate(lang)
+  }, [activate])
+
+  const t = useMemo(() => makeTranslator(messages), [messages])
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage, t }}>

@@ -9,6 +9,7 @@ import { useLanguage } from '@/context/language-context'
 import { guestStorage } from '@/lib/guest-storage'
 import { deleteGroup } from '@/app/actions/group'
 import { Trash2, Calendar, Clock, Archive } from 'lucide-react'
+import { toast } from '@/components/ui/toaster'
 
 export function GroupsClientPage({ initialGroups, isGuest }: { initialGroups: any[], isGuest: boolean }) {
   const { t, language } = useLanguage()
@@ -34,7 +35,7 @@ export function GroupsClientPage({ initialGroups, isGuest }: { initialGroups: an
       if (result.success) {
         setGroups(prev => prev.filter(g => g.id !== groupId))
       } else {
-        alert(t(result.error || 'errors.group_delete_error'))
+        toast.error(t(result.error || 'errors.group_delete_error'))
       }
     }
   }
