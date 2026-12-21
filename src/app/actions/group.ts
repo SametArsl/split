@@ -7,9 +7,9 @@ import { groupSchema } from '@/lib/validations/group';
 import { revalidatePath } from 'next/cache';
 import { errorKey } from '@/lib/errors';
 
-export async function createGroup(data: { name: string }) {
+export async function createGroup(data: { name: string; type: string; currency: string }) {
   const supabase = await createServer();
-  
+
   // What? Validate the input using Zod before processing.
   // Why? Prevents malformed data from reaching the database.
   const parsed = groupSchema.safeParse(data);
@@ -17,50 +17,24 @@ export async function createGroup(data: { name: string }) {
     return { error: 'errors.invalid_group_name' };
   }
 
-  // What? Get the currently authenticated user.
-  // Why? We need to assign `created_by` and automatically add them as a participant.
-  const { data: { user }, error: authError } = await supabase.auth.getUser();
-  if (authError || !user) {
-    return { error: errorKey(authError, 'errors.auth_required') };
-  }
+  // What? Create the group and add the creator as its first member in one database call, like the mobile app.
+  // Why? create_group (migration 006) also enforces the active group limit (5 since migration 010) and picks the
+  // creator's display name. A direct insert into `groups` would skip the limit.
+  const { data: group, error } = await supabase.rpc('create_group', {
+    p_name: parsed.data.name,
+    p_type: parsed.data.type,
+    p_currency: parsed.data.currency,
+  });
 
-  // What? Insert the new group into the database.
-  const { data: group, error: groupError } = await supabase
-    .from('groups')
-    .insert({
-      name: parsed.data.name,
-      created_by: user.id
-    })
-    .select()
-    .single();
-
-  if (groupError) {
-    console.error('Group Creation DB Error:', groupError);
-    return { error: errorKey(groupError, 'errors.group_create_error') };
-  }
-
-  // What? Add the creator as the first participant of the group.
-  // Why? Whoever creates the group should be in it by default.
-  // Note: We use their saved full_name or email prefix as their default display name.
-  const defaultName = user.user_metadata?.full_name 
-    || (user.email ? user.email.split('@')[0] : 'Kullanıcı');
-  const { error: participantError } = await supabase
-    .from('participants')
-    .insert({
-      group_id: group.id,
-      user_id: user.id,
-      display_name: defaultName
-    });
-
-  if (participantError) {
-    console.error('Participant Creation DB Error:', participantError);
-    return { error: errorKey(participantError, 'errors.member_add_error') };
+  if (error || !group) {
+    console.error('Group Creation DB Error:', error);
+    return { error: errorKey(error, 'errors.group_create_error') };
   }
 
   // What? Instruct Next.js to clear the cache for the groups page.
   // Why? Ensuring the newly created group shows up immediately without a manual refresh.
   revalidatePath('/groups');
-  return { success: true, groupId: group.id };
+  return { success: true, groupId: (group as { id: string }).id };
 }
 
 export async function getGroups() {

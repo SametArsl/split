@@ -10,6 +10,7 @@ import { guestStorage } from '@/lib/guest-storage'
 import { deleteGroup } from '@/app/actions/group'
 import { Trash2, Calendar, Clock, Archive } from 'lucide-react'
 import { toast } from '@/components/ui/toaster'
+import { intlLocale } from '@/utils/currency'
 
 export function GroupsClientPage({ initialGroups, isGuest }: { initialGroups: any[], isGuest: boolean }) {
   const { t, language } = useLanguage()
@@ -89,7 +90,7 @@ export function GroupsClientPage({ initialGroups, isGuest }: { initialGroups: an
                 </CardTitle>
                 <CardDescription className="flex items-center gap-2 text-muted-foreground font-medium text-xs">
                   <Clock className="h-3.5 w-3.5" />
-                  {new Date(group.created_at).toLocaleDateString(language === 'tr' ? 'tr-TR' : language === 'de' ? 'de-DE' : language === 'es' ? 'es-ES' : 'en-US', {
+                  {new Date(group.created_at).toLocaleDateString(intlLocale(language), {
                     year: 'numeric',
                     month: 'long',
                     day: 'numeric'

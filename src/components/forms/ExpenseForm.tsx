@@ -25,9 +25,10 @@ import { cn } from '@/lib/utils';
 import { Checkbox } from "@/components/ui/checkbox"
 import { Check, Users, ChevronDown } from 'lucide-react';
 import { toast } from '@/components/ui/toaster'
+import { CURRENCIES, DEFAULT_CURRENCY } from '@/lib/currencies'
 import { thrownErrorKey } from '@/lib/errors'
 
-export function ExpenseForm({ groupId, participants, isGuest }: { groupId: string, participants: any[], isGuest?: boolean }) {
+export function ExpenseForm({ groupId, participants, isGuest, defaultCurrency = DEFAULT_CURRENCY }: { groupId: string, participants: any[], isGuest?: boolean, defaultCurrency?: string }) {
   const { setExpenseModalOpen, editingExpense, setEditingExpense } = useUiStore();
   const queryClient = useQueryClient();
   const { t } = useTranslation();
@@ -43,7 +44,7 @@ export function ExpenseForm({ groupId, participants, isGuest }: { groupId: strin
     defaultValues: {
       description: editingExpense?.description || '',
       amount: editingExpense ? editingExpense.amount / 100 : '' as any,
-      currency: (editingExpense?.currency || 'TRY') as "TRY" | "USD" | "EUR", 
+      currency: editingExpense?.currency || defaultCurrency,
       payerId: editingExpense?.payer_id || participants[0]?.id || '',
     },
   });
@@ -53,7 +54,7 @@ export function ExpenseForm({ groupId, participants, isGuest }: { groupId: strin
       form.reset({
         description: editingExpense.description,
         amount: editingExpense.amount / 100,
-        currency: (editingExpense.currency || 'TRY') as any,
+        currency: editingExpense.currency || defaultCurrency,
         payerId: editingExpense.payer_id || participants[0]?.id,
       });
       setSelectedParticipants(editingExpense.splits?.map((s: any) => s.participant_id) || participants.map(p => p.id));
@@ -61,7 +62,7 @@ export function ExpenseForm({ groupId, participants, isGuest }: { groupId: strin
       form.reset({
         description: '',
         amount: '' as any,
-        currency: 'TRY' as any,
+        currency: defaultCurrency,
         payerId: participants[0]?.id || '',
       });
       setSelectedParticipants(participants.map(p => p.id));
@@ -203,9 +204,9 @@ export function ExpenseForm({ groupId, participants, isGuest }: { groupId: strin
                     className="flex h-12 w-full rounded-xl border border-border bg-input-background px-3 py-1 text-sm font-bold shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary" 
                     {...field}
                   >
-                    <option value="TRY">₺ TRY</option>
-                    <option value="USD">$ USD</option>
-                    <option value="EUR">€ EUR</option>
+                    {CURRENCIES.map(c => (
+                      <option key={c.code} value={c.code}>{c.symbol} {c.code}</option>
+                    ))}
                   </select>
                 </FormControl>
                 <FormMessage />
