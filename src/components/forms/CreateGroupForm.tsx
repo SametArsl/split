@@ -8,6 +8,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { groupSchema, GroupFormValues, GROUP_FORM_DEFAULTS, GROUP_TYPES, type GroupType } from '@/lib/validations/group';
 import { CURRENCIES, currencySymbol } from '@/lib/currencies';
 import { cn } from '@/lib/utils';
+import { usePreferences } from '@/store/preferences';
 import { Globe, BedDouble, Heart, Star, Box } from 'lucide-react';
 import { createGroup } from '@/app/actions/group';
 import { Button } from '@/components/ui/button';
@@ -33,10 +34,11 @@ export function CreateGroupForm({ onSuccess, isGuest }: CreateGroupFormProps) {
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { t } = useTranslation();
+  const defaultCurrency = usePreferences(st => st.defaultCurrency);
 
   const form = useForm<GroupFormValues>({
     resolver: zodResolver(groupSchema),
-    defaultValues: GROUP_FORM_DEFAULTS,
+    defaultValues: { ...GROUP_FORM_DEFAULTS, currency: defaultCurrency },
   });
 
   async function onSubmit(data: GroupFormValues) {
