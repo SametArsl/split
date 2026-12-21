@@ -2,6 +2,7 @@
 
 // Who pays whom, payment requests and settled payments (mobile BalancesTab).
 // The payer taps "I paid", the receiver confirms or says it didn't arrive, and the payer can withdraw while it is open.
+import { useState } from 'react';
 import { Check } from 'lucide-react';
 import { useTranslation } from '@/context/language-context';
 import { Button } from '@/components/ui/button';
@@ -37,11 +38,13 @@ export function BalancesTab({ settlements, currencyOrder, participants, payments
   const name = (id: string) => participants.find(p => p.id === id)?.display_name ?? '';
   const money = (cents: number, cur: string) => formatCurrencyCompact(cents, cur, locale);
 
+  // Read the clock once when the tab opens; reading it during every render is impure.
+  const [now] = useState(() => Date.now());
   const currencies = currencyOrder.filter(c => settlements[c]?.length);
   const pending = payments.filter(p => p.status === 'pending');
   const rejected = payments.filter(
     p => p.status === 'rejected' && canActAs(p.from_participant_id)
-      && (!p.resolved_at || Date.now() - new Date(p.resolved_at).getTime() < REJECTED_VISIBLE_MS),
+      && (!p.resolved_at || now - new Date(p.resolved_at).getTime() < REJECTED_VISIBLE_MS),
   );
   const confirmed = payments.filter(p => p.status === 'confirmed');
   const nothingToSettle = currencies.length === 0 && pending.length === 0;
