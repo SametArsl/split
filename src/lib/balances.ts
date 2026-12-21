@@ -94,3 +94,32 @@ export function splitEvenlyCents(totalCents: number, participantIds: string[]): 
   const remainder = totalCents - base * n;
   return participantIds.map((participantId, i) => ({ participantId, amountOwed: base + (i < remainder ? 1 : 0) }));
 }
+
+export type Period = 'month' | '3months' | 'year' | 'all';
+
+/** Start of a period, or null for "all". Months are calendar months, so "this month" starts on the 1st. */
+export function periodStart(period: Period, now: Date = new Date()): Date | null {
+  switch (period) {
+    case 'month': return new Date(now.getFullYear(), now.getMonth(), 1);
+    case '3months': return new Date(now.getFullYear(), now.getMonth() - 2, 1);
+    case 'year': return new Date(now.getFullYear(), 0, 1);
+    case 'all': return null;
+  }
+}
+
+/** Sums `amount` by a key (category, group, …) for one currency, largest first. */
+export function sumBy<T extends { amount: number; currency: string }>(
+  items: T[],
+  currency: string,
+  key: (item: T) => string,
+): { key: string; amount: number }[] {
+  const totals: Record<string, number> = {};
+  for (const item of items) {
+    if (item.currency !== currency) continue;
+    const k = key(item);
+    totals[k] = (totals[k] ?? 0) + item.amount;
+  }
+  return Object.entries(totals)
+    .map(([k, amount]) => ({ key: k, amount }))
+    .sort((a, b) => b.amount - a.amount);
+}
