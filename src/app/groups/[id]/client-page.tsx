@@ -33,6 +33,8 @@ import { Check, User, Users, ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 import { guestStorage } from '@/lib/guest-storage';
+import { toast } from '@/components/ui/toaster'
+import { thrownErrorKey } from '@/lib/errors'
 
 export default function GroupClientPage({ 
   group: initialGroup, 
@@ -179,8 +181,9 @@ export default function GroupClientPage({
       }
       return { previousData };
     },
+    onError: (e: unknown) => toast.error(t(thrownErrorKey(e))),
     onSuccess: (result: any) => {
-      if (result?.error) alert(t(result.error));
+      if (result?.error) toast.error(t(result.error));
     },
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['group', groupId] });
@@ -203,8 +206,9 @@ export default function GroupClientPage({
       }
       return { previousData };
     },
+    onError: (e: unknown) => toast.error(t(thrownErrorKey(e))),
     onSuccess: (result: any) => {
-      if (result?.error) alert(t(result.error));
+      if (result?.error) toast.error(t(result.error));
     },
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['group', groupId] });

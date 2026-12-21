@@ -1,0 +1,34 @@
+{
+    "web": {
+        "theme_toggle": "Temayı değiştir",
+        "fullname_placeholder": "örn. Can",
+        "verify_title": "E-postanı doğrula",
+        "verify_text": "Sana bir doğrulama e-postası gönderdik. Hesabını etkinleştirmek için e-postadaki bağlantıya dokun. Bulamazsan spam klasörüne bak.",
+        "verify_back": "Girişe dön"
+    },
+    "join": {
+        "invalid_title": "Geçersiz davet",
+        "invalid_text": "Bu davet linki tanınmadı. Grubu kuran kişiden yeni bir link iste.",
+        "title": "Bir FairSplit grubuna davet edildin",
+        "subtitle": "Uygulamayı indir, giriş yap ya da kayıt ol; gruba otomatik katılırsın.",
+        "google_play": "Google Play'den indir",
+        "app_store": "App Store'dan indir",
+        "ios_soon": "iPhone uygulaması yakında App Store'da.",
+        "open_in_app": "Uygulama yüklü, uygulamada aç",
+        "code_hint": "Uygulama açılmazsa bu kodu kopyala ve uygulamada Tara ekranına yapıştır:"
+    },
+    "validation": {
+        "group_name_min": "Grup adı en az 3 karakter olmalı.",
+        "group_name_max": "Grup adı en fazla 30 karakter olabilir.",
+        "description_min": "Açıklama en az 2 karakter olmalı.",
+        "description_max": "Açıklama çok uzun.",
+        "amount_invalid": "Geçerli bir tutar gir.",
+        "amount_positive": "Tutar 0'dan büyük olmalı.",
+        "currency": "Geçerli bir para birimi seç.",
+        "payer": "Kimin ödediğini seç."
+    },
+    "errors": {
+        "at_least_one_participant": "Paylaşılacak en az bir kişi seç.",
+        "unknown": "Bir sorun oluştu. Lütfen tekrar dene."
+    }
+}

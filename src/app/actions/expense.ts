@@ -5,6 +5,7 @@
 import { createServer } from '@/lib/supabase-server';
 import { expenseSchema } from '@/lib/validations/expense';
 import { revalidatePath } from 'next/cache';
+import { errorKey } from '@/lib/errors';
 import { toCents } from '@/utils/currency';
 
 export async function getGroupDetails(groupId: string) {
@@ -58,7 +59,7 @@ export async function addExpense(groupId: string, rawData: any) {
     .single();
 
   if (expError || !expense) {
-    return { error: 'errors.expense_save_error' };
+    return { error: errorKey(expError, 'errors.expense_save_error') };
   }
 
   // 2. Handle splits
@@ -110,7 +111,7 @@ export async function addGhostUser(groupId: string, name: string) {
       // user_id stays NULL because they are a ghost user
     });
 
-  if (error) return { error: 'errors.add_member_error' };
+  if (error) return { error: errorKey(error, 'errors.add_member_error') };
   revalidatePath(`/groups/${groupId}`);
   return { success: true };
 }
@@ -151,7 +152,7 @@ export async function removeParticipant(groupId: string, participantId: string) 
 
   if (error) {
     console.error('Participant Deletion Error:', error);
-    return { error: 'errors.db_error_member_delete' };
+    return { error: errorKey(error, 'errors.db_error_member_delete') };
   }
   
   // What? Invalidate the cache for this specific group page.
@@ -174,7 +175,7 @@ export async function removeExpense(groupId: string, expenseId: string) {
 
   if (error) {
     console.error('Expense Deletion Error:', error);
-    return { error: 'errors.db_error_expense_delete' };
+    return { error: errorKey(error, 'errors.db_error_expense_delete') };
   }
   
   // What? Invalidate the cache for this specific group page.
@@ -211,7 +212,7 @@ export async function updateExpense(groupId: string, expenseId: string, rawData:
 
   if (expError || !expense) {
     console.error('Expense Update Error:', expError || 'No row updated');
-    return { error: 'errors.expense_update_error' };
+    return { error: errorKey(expError, 'errors.expense_update_error') };
   }
 
   // 2. Clear old splits
@@ -249,7 +250,7 @@ export async function updateExpense(groupId: string, expenseId: string, rawData:
     const { error: splitError } = await supabase.from('expense_splits').insert(splitsToInsert);
     if (splitError) {
        console.error('Expense Split Update Error:', splitError);
-       return { error: 'errors.split_update_error' };
+       return { error: errorKey(splitError, 'errors.split_update_error') };
     }
   }
 
@@ -270,7 +271,7 @@ export async function updateExpenseSplits(groupId: string, expenseId: string, pa
     .eq('id', expenseId)
     .single();
 
-  if (fetchError || !expense) return { error: 'errors.db_error_expense_delete' };
+  if (fetchError || !expense) return { error: errorKey(fetchError, 'errors.db_error_expense_delete') };
 
   const amountInCents = expense.amount;
   const splitAmount = Math.round(amountInCents / participantIds.length);
@@ -290,7 +291,7 @@ export async function updateExpenseSplits(groupId: string, expenseId: string, pa
 
   const { error: splitError } = await supabase.from('expense_splits').insert(splitsToInsert);
   
-  if (splitError) return { error: 'errors.split_update_error' };
+  if (splitError) return { error: errorKey(splitError, 'errors.split_update_error') };
 
   revalidatePath(`/groups/${groupId}`);
   return { success: true };

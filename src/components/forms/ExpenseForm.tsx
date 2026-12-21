@@ -24,6 +24,8 @@ import { guestStorage } from '@/lib/guest-storage';
 import { cn } from '@/lib/utils';
 import { Checkbox } from "@/components/ui/checkbox"
 import { Check, Users, ChevronDown } from 'lucide-react';
+import { toast } from '@/components/ui/toaster'
+import { thrownErrorKey } from '@/lib/errors'
 
 export function ExpenseForm({ groupId, participants, isGuest }: { groupId: string, participants: any[], isGuest?: boolean }) {
   const { setExpenseModalOpen, editingExpense, setEditingExpense } = useUiStore();
@@ -92,9 +94,10 @@ export function ExpenseForm({ groupId, participants, isGuest }: { groupId: strin
         return await addExpense(groupId, data);
     },
     onSettled: () => queryClient.invalidateQueries({ queryKey: ['group', groupId] }),
+    onError: (e: unknown) => toast.error(t(thrownErrorKey(e))),
     onSuccess: (result: any) => {
       if (result?.error) {
-         alert(t(result.error));
+         toast.error(t(result.error));
       } else {
         form.reset();
         setExpenseModalOpen(false);
@@ -119,9 +122,10 @@ export function ExpenseForm({ groupId, participants, isGuest }: { groupId: strin
         return await updateExpense(groupId, editingExpense.id, data);
     },
     onSettled: () => queryClient.invalidateQueries({ queryKey: ['group', groupId] }),
+    onError: (e: unknown) => toast.error(t(thrownErrorKey(e))),
     onSuccess: (result: any) => {
       if (result?.error) {
-         alert(t(result.error));
+         toast.error(t(result.error));
       } else {
         form.reset();
         setEditingExpense(null);
