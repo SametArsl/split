@@ -1,0 +1,39 @@
+{
+    "web": {
+        "theme_toggle": "Skift tema",
+        "fullname_placeholder": "f.eks. Alex",
+        "verify_title": "Bekræft din e-mail",
+        "verify_text": "Vi har sendt dig en bekræftelsesmail. Tryk på linket i den for at aktivere din konto. Kan du ikke finde den, så tjek spam-mappen.",
+        "verify_back": "Tilbage til login",
+        "guest_badge": "Gæst",
+        "invite_hint": "Send dette link til dine venner. Det åbner appen, hvis de har den, ellers denne hjemmeside."
+    },
+    "join": {
+        "invalid_title": "Ugyldig invitation",
+        "invalid_text": "Dette invitationslink blev ikke genkendt. Bed den, der oprettede gruppen, om et nyt link.",
+        "title": "Du er inviteret til en FairSplit-gruppe",
+        "subtitle": "Hent appen, log ind eller opret dig, så bliver du automatisk medlem af gruppen.",
+        "google_play": "Hent den på Google Play",
+        "app_store": "Hent i App Store",
+        "ios_soon": "iPhone-appen kommer snart i App Store.",
+        "open_in_app": "Jeg har appen, åbn",
+        "code_hint": "Hvis appen ikke åbner, så kopier denne kode og indsæt den på appens Scan-skærm:",
+        "web_section": "Eller fortsæt på nettet",
+        "web_join": "Deltag via nettet",
+        "web_login": "Log ind for at deltage"
+    },
+    "validation": {
+        "group_name_min": "Gruppenavnet skal have mindst 3 tegn.",
+        "group_name_max": "Gruppenavnet må højst have 30 tegn.",
+        "description_min": "Beskrivelsen skal have mindst 2 tegn.",
+        "description_max": "Beskrivelsen er for lang.",
+        "amount_invalid": "Indtast et gyldigt beløb.",
+        "amount_positive": "Beløbet skal være større end 0.",
+        "currency": "Vælg en gyldig valuta.",
+        "payer": "Vælg hvem der betalte."
+    },
+    "errors": {
+        "at_least_one_participant": "Vælg mindst én person at dele med.",
+        "unknown": "Noget gik galt. Prøv igen."
+    }
+}

@@ -1,0 +1,39 @@
+{
+    "web": {
+        "theme_toggle": "Zmień motyw",
+        "fullname_placeholder": "np. Alex",
+        "verify_title": "Potwierdź swój e-mail",
+        "verify_text": "Wysłaliśmy Ci e-mail weryfikacyjny. Kliknij link w wiadomości, aby aktywować konto. Jeśli go nie widzisz, sprawdź folder spam.",
+        "verify_back": "Wróć do logowania",
+        "guest_badge": "Gość",
+        "invite_hint": "Wyślij ten link znajomym. Otworzy aplikację, jeśli ją mają, a jeśli nie, tę stronę."
+    },
+    "join": {
+        "invalid_title": "Nieprawidłowe zaproszenie",
+        "invalid_text": "Ten link z zaproszeniem nie został rozpoznany. Poproś twórcę grupy o nowy link.",
+        "title": "Zaproszono Cię do grupy FairSplit",
+        "subtitle": "Pobierz aplikację, zaloguj się lub zarejestruj, a dołączysz do grupy automatycznie.",
+        "google_play": "Pobierz z Google Play",
+        "app_store": "Pobierz z App Store",
+        "ios_soon": "Aplikacja na iPhone'a wkrótce w App Store.",
+        "open_in_app": "Mam aplikację, otwórz",
+        "code_hint": "Jeśli aplikacja się nie otworzy, skopiuj ten kod i wklej go na ekranie Skanuj w aplikacji:",
+        "web_section": "Lub kontynuuj w przeglądarce",
+        "web_join": "Dołącz przez stronę",
+        "web_login": "Zaloguj się, aby dołączyć"
+    },
+    "validation": {
+        "group_name_min": "Nazwa grupy musi mieć co najmniej 3 znaki.",
+        "group_name_max": "Nazwa grupy może mieć maksymalnie 30 znaków.",
+        "description_min": "Opis musi mieć co najmniej 2 znaki.",
+        "description_max": "Opis jest za długi.",
+        "amount_invalid": "Wpisz prawidłową kwotę.",
+        "amount_positive": "Kwota musi być większa od 0.",
+        "currency": "Wybierz prawidłową walutę.",
+        "payer": "Wybierz, kto zapłacił."
+    },
+    "errors": {
+        "at_least_one_participant": "Wybierz co najmniej jedną osobę do podziału.",
+        "unknown": "Coś poszło nie tak. Spróbuj ponownie."
+    }
+}

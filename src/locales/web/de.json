@@ -1,0 +1,39 @@
+{
+    "web": {
+        "theme_toggle": "Design ändern",
+        "fullname_placeholder": "z. B. Alex",
+        "verify_title": "Bestätige deine E-Mail",
+        "verify_text": "Wir haben dir eine Bestätigungs-E-Mail geschickt. Tippe auf den Link darin, um dein Konto zu aktivieren. Falls du sie nicht findest, sieh im Spam-Ordner nach.",
+        "verify_back": "Zurück zur Anmeldung",
+        "guest_badge": "Gast",
+        "invite_hint": "Sende diesen Link an deine Freunde. Er öffnet die App, wenn sie installiert ist, sonst diese Website."
+    },
+    "join": {
+        "invalid_title": "Ungültige Einladung",
+        "invalid_text": "Dieser Einladungslink wurde nicht erkannt. Bitte die Person, die die Gruppe erstellt hat, um einen neuen Link.",
+        "title": "Du wurdest zu einer FairSplit-Gruppe eingeladen",
+        "subtitle": "Lade die App herunter, melde dich an oder registriere dich, und du trittst der Gruppe automatisch bei.",
+        "google_play": "Bei Google Play herunterladen",
+        "app_store": "Im App Store laden",
+        "ios_soon": "Die iPhone-App kommt bald in den App Store.",
+        "open_in_app": "Ich habe die App, öffnen",
+        "code_hint": "Falls sich die App nicht öffnet, kopiere diesen Code und füge ihn in der App unter Scannen ein:",
+        "web_section": "Oder im Web fortfahren",
+        "web_join": "Im Web beitreten",
+        "web_login": "Zum Beitreten anmelden"
+    },
+    "validation": {
+        "group_name_min": "Der Gruppenname muss mindestens 3 Zeichen lang sein.",
+        "group_name_max": "Der Gruppenname darf höchstens 30 Zeichen lang sein.",
+        "description_min": "Die Beschreibung muss mindestens 2 Zeichen lang sein.",
+        "description_max": "Die Beschreibung ist zu lang.",
+        "amount_invalid": "Gib einen gültigen Betrag ein.",
+        "amount_positive": "Der Betrag muss größer als 0 sein.",
+        "currency": "Wähle eine gültige Währung.",
+        "payer": "Wähle aus, wer bezahlt hat."
+    },
+    "errors": {
+        "at_least_one_participant": "Wähle mindestens eine Person zum Aufteilen.",
+        "unknown": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
+    }
+}

@@ -31,7 +31,7 @@ function RegisterContent() {
         <form className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="fullName" className="text-foreground">{t('auth.fullname')}</Label>
-            <Input id="fullName" name="fullName" type="text" placeholder="Örn: Caner" required />
+            <Input id="fullName" name="fullName" type="text" placeholder={t('web.fullname_placeholder')} required />
           </div>
           <div className="space-y-2">
             <Label htmlFor="email" className="text-foreground">{t('auth.email')}</Label>

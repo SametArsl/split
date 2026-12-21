@@ -1,0 +1,39 @@
+{
+    "web": {
+        "theme_toggle": "Vaihda teema",
+        "fullname_placeholder": "esim. Alex",
+        "verify_title": "Vahvista sähköpostisi",
+        "verify_text": "Lähetimme sinulle vahvistusviestin. Aktivoi tilisi napauttamalla viestin linkkiä. Jos et löydä sitä, katso roskapostikansio.",
+        "verify_back": "Takaisin kirjautumiseen",
+        "guest_badge": "Vieras",
+        "invite_hint": "Lähetä tämä linkki ystävillesi. Se avaa sovelluksen, jos heillä on se, muuten tämän sivuston."
+    },
+    "join": {
+        "invalid_title": "Virheellinen kutsu",
+        "invalid_text": "Tätä kutsulinkkiä ei tunnistettu. Pyydä ryhmän luojalta uusi linkki.",
+        "title": "Sinut on kutsuttu FairSplit-ryhmään",
+        "subtitle": "Lataa sovellus, kirjaudu sisään tai rekisteröidy, niin liityt ryhmään automaattisesti.",
+        "google_play": "Lataa Google Playsta",
+        "app_store": "Lataa App Storesta",
+        "ios_soon": "iPhone-sovellus tulee pian App Storeen.",
+        "open_in_app": "Minulla on sovellus, avaa",
+        "code_hint": "Jos sovellus ei aukea, kopioi tämä koodi ja liitä se sovelluksen Skannaa-näkymään:",
+        "web_section": "Tai jatka verkossa",
+        "web_join": "Liity verkossa",
+        "web_login": "Kirjaudu liittyäksesi"
+    },
+    "validation": {
+        "group_name_min": "Ryhmän nimessä on oltava vähintään 3 merkkiä.",
+        "group_name_max": "Ryhmän nimessä voi olla enintään 30 merkkiä.",
+        "description_min": "Kuvauksessa on oltava vähintään 2 merkkiä.",
+        "description_max": "Kuvaus on liian pitkä.",
+        "amount_invalid": "Anna kelvollinen summa.",
+        "amount_positive": "Summan on oltava suurempi kuin 0.",
+        "currency": "Valitse kelvollinen valuutta.",
+        "payer": "Valitse, kuka maksoi."
+    },
+    "errors": {
+        "at_least_one_participant": "Valitse vähintään yksi henkilö jakamaan.",
+        "unknown": "Jokin meni pieleen. Yritä uudelleen."
+    }
+}

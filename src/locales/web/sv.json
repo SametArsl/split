@@ -1,0 +1,39 @@
+{
+    "web": {
+        "theme_toggle": "Byt tema",
+        "fullname_placeholder": "t.ex. Alex",
+        "verify_title": "Bekräfta din e-post",
+        "verify_text": "Vi har skickat ett bekräftelsemejl. Tryck på länken i det för att aktivera ditt konto. Hittar du det inte, titta i skräpposten.",
+        "verify_back": "Tillbaka till inloggning",
+        "guest_badge": "Gäst",
+        "invite_hint": "Skicka länken till dina vänner. Den öppnar appen om de har den, annars den här webbplatsen."
+    },
+    "join": {
+        "invalid_title": "Ogiltig inbjudan",
+        "invalid_text": "Den här inbjudningslänken känns inte igen. Be den som skapade gruppen om en ny länk.",
+        "title": "Du har bjudits in till en FairSplit-grupp",
+        "subtitle": "Ladda ner appen, logga in eller registrera dig, så går du med i gruppen automatiskt.",
+        "google_play": "Hämta på Google Play",
+        "app_store": "Hämta i App Store",
+        "ios_soon": "iPhone-appen kommer snart till App Store.",
+        "open_in_app": "Jag har appen, öppna",
+        "code_hint": "Om appen inte öppnas, kopiera koden och klistra in den på appens Skanna-skärm:",
+        "web_section": "Eller fortsätt på webben",
+        "web_join": "Gå med via webben",
+        "web_login": "Logga in för att gå med"
+    },
+    "validation": {
+        "group_name_min": "Gruppnamnet måste ha minst 3 tecken.",
+        "group_name_max": "Gruppnamnet får ha högst 30 tecken.",
+        "description_min": "Beskrivningen måste ha minst 2 tecken.",
+        "description_max": "Beskrivningen är för lång.",
+        "amount_invalid": "Ange ett giltigt belopp.",
+        "amount_positive": "Beloppet måste vara större än 0.",
+        "currency": "Välj en giltig valuta.",
+        "payer": "Välj vem som betalade."
+    },
+    "errors": {
+        "at_least_one_participant": "Välj minst en person att dela med.",
+        "unknown": "Något gick fel. Försök igen."
+    }
+}

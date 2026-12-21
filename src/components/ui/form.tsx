@@ -14,6 +14,7 @@ import {
 } from "react-hook-form"
 
 import { cn } from "@/lib/utils"
+import { useTranslation } from "@/context/language-context"
 import { Label } from "@/components/ui/label"
 
 const Form = FormProvider
@@ -137,7 +138,9 @@ function FormDescription({ className, ...props }: React.ComponentProps<"p">) {
 
 function FormMessage({ className, ...props }: React.ComponentProps<"p">) {
   const { error, formMessageId } = useFormField()
-  const body = error ? String(error?.message ?? "") : props.children
+  const { t } = useTranslation()
+  // Schema messages are translation keys (see src/lib/validations).
+  const body = error ? t(String(error?.message ?? "")) : props.children
 
   if (!body) {
     return null

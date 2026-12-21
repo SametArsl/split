@@ -24,10 +24,26 @@ export interface GuestExpense {
   description: string;
   amount: number; // in cents
   currency: string;
+  /** Category key (see src/lib/categories.ts). Older guest expenses have none and count as "other". */
+  category?: string;
   payer_id: string;
   created_at: string;
   splits: GuestSplit[];
 }
+
+/** A payment between two members, kept only in this browser for guest groups. Amount in cents. */
+export interface GuestPayment {
+  id: string;
+  group_id: string;
+  from_participant_id: string;
+  to_participant_id: string;
+  amount: number;
+  currency: string;
+  status: 'pending' | 'confirmed' | 'rejected';
+  resolved_at?: string | null;
+}
+
+const paymentsKey = (groupId: string) => `split_guest_payments_${groupId}`;
 
 export interface GuestSplit {
   participant_id: string;
@@ -64,6 +80,7 @@ export const guestStorage = {
     const groups = guestStorage.getGroups();
     const updatedGroups = groups.filter(g => g.id !== id);
     guestStorage.saveGroups(updatedGroups);
+    localStorage.removeItem(paymentsKey(id));
     return { success: true };
   },
 
@@ -100,9 +117,8 @@ export const guestStorage = {
     const hasExpenses = group.expenses.some(e => e.payer_id === participantId);
     const hasSplits = group.expenses.some(e => e.splits.some(s => s.participant_id === participantId));
 
-    if (hasExpenses || hasSplits) {
-      throw new Error('errors.delete_participant_has_expenses'); // Use same keys as server
-    }
+    if (hasExpenses) throw new Error('errors.delete_participant_has_expenses'); // Use same keys as server
+    if (hasSplits) throw new Error('errors.delete_participant_has_splits');
 
     group.participants = group.participants.filter(p => p.id !== participantId);
     guestStorage.saveGroups(groups);
@@ -144,5 +160,32 @@ export const guestStorage = {
 
     group.expenses[expenseIndex] = { ...group.expenses[expenseIndex], ...updates };
     guestStorage.saveGroups(groups);
-  }
+  },
+
+  getPayments: (groupId: string): GuestPayment[] => {
+    if (typeof window === 'undefined') return [];
+    const raw = localStorage.getItem(paymentsKey(groupId));
+    return raw ? JSON.parse(raw) : [];
+  },
+
+  savePayments: (groupId: string, payments: GuestPayment[]) => {
+    localStorage.setItem(paymentsKey(groupId), JSON.stringify(payments));
+  },
+
+  /** "I paid": a pending payment. In guest mode one person tracks everyone, so they also confirm it. */
+  addPayment: (groupId: string, p: Pick<GuestPayment, 'from_participant_id' | 'to_participant_id' | 'amount' | 'currency'>) => {
+    const payments = guestStorage.getPayments(groupId);
+    payments.push({ ...p, id: crypto.randomUUID(), group_id: groupId, status: 'pending' });
+    guestStorage.savePayments(groupId, payments);
+  },
+
+  resolvePayment: (groupId: string, paymentId: string, status: 'confirmed' | 'rejected') => {
+    const payments = guestStorage.getPayments(groupId).map(p =>
+      p.id === paymentId ? { ...p, status, resolved_at: new Date().toISOString() } : p);
+    guestStorage.savePayments(groupId, payments);
+  },
+
+  cancelPayment: (groupId: string, paymentId: string) => {
+    guestStorage.savePayments(groupId, guestStorage.getPayments(groupId).filter(p => p.id !== paymentId));
+  },
 };

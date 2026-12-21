@@ -1,0 +1,39 @@
+{
+    "web": {
+        "theme_toggle": "Cambiar tema",
+        "fullname_placeholder": "p. ej. Alex",
+        "verify_title": "Verifica tu correo",
+        "verify_text": "Te hemos enviado un correo de verificación. Toca el enlace para activar tu cuenta. Si no lo encuentras, revisa la carpeta de spam.",
+        "verify_back": "Volver al inicio de sesión",
+        "guest_badge": "Invitado",
+        "invite_hint": "Envía este enlace a tus amigos. Abre la app si la tienen o, si no, esta web."
+    },
+    "join": {
+        "invalid_title": "Invitación no válida",
+        "invalid_text": "No se reconoce este enlace de invitación. Pide un enlace nuevo a quien creó el grupo.",
+        "title": "Te han invitado a un grupo de FairSplit",
+        "subtitle": "Descarga la app, inicia sesión o regístrate y te unirás al grupo automáticamente.",
+        "google_play": "Descárgalo en Google Play",
+        "app_store": "Descárgalo en el App Store",
+        "ios_soon": "La app para iPhone llegará pronto al App Store.",
+        "open_in_app": "Tengo la app, abrirla",
+        "code_hint": "Si la app no se abre, copia este código y pégalo en la pantalla Escanear de la app:",
+        "web_section": "O continúa en la web",
+        "web_join": "Unirse en la web",
+        "web_login": "Inicia sesión para unirte"
+    },
+    "validation": {
+        "group_name_min": "El nombre del grupo debe tener al menos 3 caracteres.",
+        "group_name_max": "El nombre del grupo puede tener como máximo 30 caracteres.",
+        "description_min": "La descripción debe tener al menos 2 caracteres.",
+        "description_max": "La descripción es demasiado larga.",
+        "amount_invalid": "Introduce un importe válido.",
+        "amount_positive": "El importe debe ser mayor que 0.",
+        "currency": "Elige una moneda válida.",
+        "payer": "Elige quién pagó."
+    },
+    "errors": {
+        "at_least_one_participant": "Elige al menos una persona para dividir.",
+        "unknown": "Algo salió mal. Inténtalo de nuevo."
+    }
+}

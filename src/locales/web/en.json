@@ -1,0 +1,39 @@
+{
+    "web": {
+        "theme_toggle": "Change theme",
+        "fullname_placeholder": "e.g. Alex",
+        "verify_title": "Verify your email",
+        "verify_text": "We've sent you a verification email. Open it and tap the link to activate your account. If you can't find it, check your spam folder.",
+        "verify_back": "Back to login",
+        "guest_badge": "Guest",
+        "invite_hint": "Send this link to your friends. It opens the app if they have it, or this website if not."
+    },
+    "join": {
+        "invalid_title": "Invalid invite",
+        "invalid_text": "This invite link wasn't recognised. Ask the person who created the group for a new link.",
+        "title": "You've been invited to a FairSplit group",
+        "subtitle": "Download the app, then log in or sign up, and you'll join the group automatically.",
+        "google_play": "Get it on Google Play",
+        "app_store": "Download on the App Store",
+        "ios_soon": "The iPhone app is coming soon to the App Store.",
+        "open_in_app": "I have the app, open it",
+        "code_hint": "If the app doesn't open, copy this code and paste it on the app's Scan screen:",
+        "web_section": "Or continue on the web",
+        "web_join": "Join on the web",
+        "web_login": "Log in to join"
+    },
+    "validation": {
+        "group_name_min": "The group name must be at least 3 characters.",
+        "group_name_max": "The group name can be at most 30 characters.",
+        "description_min": "The description must be at least 2 characters.",
+        "description_max": "The description is too long.",
+        "amount_invalid": "Enter a valid amount.",
+        "amount_positive": "The amount must be greater than 0.",
+        "currency": "Choose a valid currency.",
+        "payer": "Choose who paid."
+    },
+    "errors": {
+        "at_least_one_participant": "Choose at least one person to split with.",
+        "unknown": "Something went wrong. Please try again."
+    }
+}

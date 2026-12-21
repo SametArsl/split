@@ -1,0 +1,39 @@
+{
+    "web": {
+        "theme_toggle": "切换主题",
+        "fullname_placeholder": "例如：小明",
+        "verify_title": "验证你的邮箱",
+        "verify_text": "我们已向你发送验证邮件。点击邮件中的链接即可激活账户。如果找不到，请查看垃圾邮件文件夹。",
+        "verify_back": "返回登录",
+        "guest_badge": "访客",
+        "invite_hint": "把这个链接发给朋友。已安装应用会在应用中打开，否则打开本网站。"
+    },
+    "join": {
+        "invalid_title": "邀请无效",
+        "invalid_text": "无法识别此邀请链接。请向群组创建者索取新链接。",
+        "title": "你被邀请加入一个 FairSplit 群组",
+        "subtitle": "下载应用，登录或注册后即可自动加入群组。",
+        "google_play": "在 Google Play 下载",
+        "app_store": "在 App Store 下载",
+        "ios_soon": "iPhone 应用即将登陆 App Store。",
+        "open_in_app": "已安装应用，打开",
+        "code_hint": "如果应用没有打开，请复制此代码并粘贴到应用的扫描页面：",
+        "web_section": "或在网页上继续",
+        "web_join": "在网页上加入",
+        "web_login": "登录后加入"
+    },
+    "validation": {
+        "group_name_min": "群组名称至少需要 3 个字符。",
+        "group_name_max": "群组名称最多 30 个字符。",
+        "description_min": "描述至少需要 2 个字符。",
+        "description_max": "描述太长。",
+        "amount_invalid": "请输入有效金额。",
+        "amount_positive": "金额必须大于 0。",
+        "currency": "请选择有效的货币。",
+        "payer": "请选择付款人。"
+    },
+    "errors": {
+        "at_least_one_participant": "请至少选择一人参与分摊。",
+        "unknown": "出了点问题，请重试。"
+    }
+}
