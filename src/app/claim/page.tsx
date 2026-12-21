@@ -3,6 +3,7 @@
 import { createServer } from '@/lib/supabase-server';
 import { redirect } from 'next/navigation';
 import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 export default async function ClaimPage({
   searchParams,
@@ -35,7 +36,7 @@ export default async function ClaimPage({
         <div>
           <h2 className="text-2xl font-bold text-red-600 mb-2">Geçersiz Link</h2>
           <p>Öyle bir davet bulunamadı veya daha önceden kullanılmış olabilir.</p>
-          <Button asChild className="mt-4"><a href="/groups">Ana Sayfaya Dön</a></Button>
+          <Button asChild className="mt-4"><Link href="/groups">Ana Sayfaya Dön</Link></Button>
         </div>
       </div>
     );
