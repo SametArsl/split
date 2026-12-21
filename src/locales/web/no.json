@@ -4,7 +4,9 @@
         "fullname_placeholder": "f.eks. Alex",
         "verify_title": "Bekreft e-posten din",
         "verify_text": "Vi har sendt deg en bekreftelses-e-post. Trykk på lenken i den for å aktivere kontoen. Finner du den ikke, sjekk søppelposten.",
-        "verify_back": "Tilbake til innlogging"
+        "verify_back": "Tilbake til innlogging",
+        "guest_badge": "Gjest",
+        "invite_hint": "Send denne lenken til vennene dine. Den åpner appen hvis de har den, ellers denne nettsiden."
     },
     "join": {
         "invalid_title": "Ugyldig invitasjon",
@@ -15,7 +17,10 @@
         "app_store": "Last ned i App Store",
         "ios_soon": "iPhone-appen kommer snart til App Store.",
         "open_in_app": "Jeg har appen, åpne",
-        "code_hint": "Hvis appen ikke åpnes, kopier denne koden og lim den inn på appens Skann-skjerm:"
+        "code_hint": "Hvis appen ikke åpnes, kopier denne koden og lim den inn på appens Skann-skjerm:",
+        "web_section": "Eller fortsett på nettet",
+        "web_join": "Bli med på nettet",
+        "web_login": "Logg inn for å bli med"
     },
     "validation": {
         "group_name_min": "Gruppenavnet må ha minst 3 tegn.",

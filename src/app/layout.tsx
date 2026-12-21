@@ -26,6 +26,7 @@ export const metadata: Metadata = {
 
 import { Navbar } from "@/components/ui/navbar";
 import { Toaster } from "@/components/ui/toaster";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { createServer } from "@/lib/supabase-server";
 
 export default async function RootLayout({
@@ -54,6 +55,7 @@ export default async function RootLayout({
               <Navbar user={user} />
               <main>{children}</main>
               <Toaster />
+              <ConfirmDialog />
             </Providers>
           </LanguageProvider>
         </ThemeProvider>

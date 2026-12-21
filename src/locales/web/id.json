@@ -4,7 +4,9 @@
         "fullname_placeholder": "mis. Budi",
         "verify_title": "Verifikasi email Anda",
         "verify_text": "Kami telah mengirim email verifikasi. Ketuk tautan di dalamnya untuk mengaktifkan akun Anda. Jika tidak ada, periksa folder spam.",
-        "verify_back": "Kembali ke login"
+        "verify_back": "Kembali ke login",
+        "guest_badge": "Tamu",
+        "invite_hint": "Kirim tautan ini ke teman Anda. Tautan membuka aplikasi jika terpasang, atau situs ini jika tidak."
     },
     "join": {
         "invalid_title": "Undangan tidak valid",
@@ -15,7 +17,10 @@
         "app_store": "Unduh di App Store",
         "ios_soon": "Aplikasi iPhone segera hadir di App Store.",
         "open_in_app": "Aplikasi sudah terpasang, buka",
-        "code_hint": "Jika aplikasi tidak terbuka, salin kode ini dan tempel di layar Pindai pada aplikasi:"
+        "code_hint": "Jika aplikasi tidak terbuka, salin kode ini dan tempel di layar Pindai pada aplikasi:",
+        "web_section": "Atau lanjutkan di web",
+        "web_join": "Bergabung lewat web",
+        "web_login": "Masuk untuk bergabung"
     },
     "validation": {
         "group_name_min": "Nama grup minimal 3 karakter.",

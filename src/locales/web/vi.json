@@ -4,7 +4,9 @@
         "fullname_placeholder": "vd: Minh",
         "verify_title": "Xác minh email của bạn",
         "verify_text": "Chúng tôi đã gửi cho bạn email xác minh. Hãy nhấn vào liên kết trong đó để kích hoạt tài khoản. Nếu không thấy, hãy kiểm tra thư mục spam.",
-        "verify_back": "Quay lại đăng nhập"
+        "verify_back": "Quay lại đăng nhập",
+        "guest_badge": "Khách",
+        "invite_hint": "Gửi liên kết này cho bạn bè. Liên kết mở ứng dụng nếu họ đã cài, nếu không sẽ mở trang web này."
     },
     "join": {
         "invalid_title": "Lời mời không hợp lệ",
@@ -15,7 +17,10 @@
         "app_store": "Tải về trên App Store",
         "ios_soon": "Ứng dụng iPhone sắp có trên App Store.",
         "open_in_app": "Tôi đã có ứng dụng, mở",
-        "code_hint": "Nếu ứng dụng không mở, hãy sao chép mã này và dán vào màn hình Quét của ứng dụng:"
+        "code_hint": "Nếu ứng dụng không mở, hãy sao chép mã này và dán vào màn hình Quét của ứng dụng:",
+        "web_section": "Hoặc tiếp tục trên web",
+        "web_join": "Tham gia trên web",
+        "web_login": "Đăng nhập để tham gia"
     },
     "validation": {
         "group_name_min": "Tên nhóm phải có ít nhất 3 ký tự.",

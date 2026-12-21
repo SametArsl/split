@@ -4,7 +4,9 @@
         "fullname_placeholder": "örn. Can",
         "verify_title": "E-postanı doğrula",
         "verify_text": "Sana bir doğrulama e-postası gönderdik. Hesabını etkinleştirmek için e-postadaki bağlantıya dokun. Bulamazsan spam klasörüne bak.",
-        "verify_back": "Girişe dön"
+        "verify_back": "Girişe dön",
+        "guest_badge": "Misafir",
+        "invite_hint": "Bu linki arkadaşlarına gönder. Uygulama yüklüyse uygulamada, değilse bu sitede açılır."
     },
     "join": {
         "invalid_title": "Geçersiz davet",
@@ -15,7 +17,10 @@
         "app_store": "App Store'dan indir",
         "ios_soon": "iPhone uygulaması yakında App Store'da.",
         "open_in_app": "Uygulama yüklü, uygulamada aç",
-        "code_hint": "Uygulama açılmazsa bu kodu kopyala ve uygulamada Tara ekranına yapıştır:"
+        "code_hint": "Uygulama açılmazsa bu kodu kopyala ve uygulamada Tara ekranına yapıştır:",
+        "web_section": "Ya da web'den devam et",
+        "web_join": "Web'den katıl",
+        "web_login": "Katılmak için giriş yap"
     },
     "validation": {
         "group_name_min": "Grup adı en az 3 karakter olmalı.",

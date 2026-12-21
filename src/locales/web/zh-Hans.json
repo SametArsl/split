@@ -4,7 +4,9 @@
         "fullname_placeholder": "例如：小明",
         "verify_title": "验证你的邮箱",
         "verify_text": "我们已向你发送验证邮件。点击邮件中的链接即可激活账户。如果找不到，请查看垃圾邮件文件夹。",
-        "verify_back": "返回登录"
+        "verify_back": "返回登录",
+        "guest_badge": "访客",
+        "invite_hint": "把这个链接发给朋友。已安装应用会在应用中打开，否则打开本网站。"
     },
     "join": {
         "invalid_title": "邀请无效",
@@ -15,7 +17,10 @@
         "app_store": "在 App Store 下载",
         "ios_soon": "iPhone 应用即将登陆 App Store。",
         "open_in_app": "已安装应用，打开",
-        "code_hint": "如果应用没有打开，请复制此代码并粘贴到应用的扫描页面："
+        "code_hint": "如果应用没有打开，请复制此代码并粘贴到应用的扫描页面：",
+        "web_section": "或在网页上继续",
+        "web_join": "在网页上加入",
+        "web_login": "登录后加入"
     },
     "validation": {
         "group_name_min": "群组名称至少需要 3 个字符。",
