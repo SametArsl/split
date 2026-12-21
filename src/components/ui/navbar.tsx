@@ -7,7 +7,7 @@ import { ThemeToggle } from './theme-toggle'
 import { LanguageToggle } from './language-toggle'
 import { useTranslation } from '@/context/language-context'
 import { Button } from './button'
-import { LogOut, LayoutDashboard } from 'lucide-react'
+import { LogOut, LayoutDashboard, BarChart3, Settings } from 'lucide-react'
 import { logout } from '@/app/(auth)/login/actions'
 import { cn } from '@/lib/utils'
 
@@ -38,20 +38,28 @@ export function Navbar({ user }: { user: any }) {
 
         {/* Desktop Menu */}
         <div className="flex items-center gap-4">
-          {user && (
-            <Link href="/groups">
-              <Button 
-                variant="ghost" 
-                size="sm" 
-                className={cn(
-                  "hidden sm:flex items-center gap-2",
-                  pathname === '/groups' && "bg-accent text-accent-foreground"
-                )}
-              >
-                <LayoutDashboard size={18} />
-                {t('navbar.groups')}
-              </Button>
-            </Link>
+          {(user || pathname !== '/') && (
+            <div className="flex items-center gap-1">
+              {[
+                { href: '/groups', label: t('navbar.groups'), icon: LayoutDashboard },
+                { href: '/stats', label: t('analytics.title'), icon: BarChart3 },
+                { href: '/settings', label: t('settings.title'), icon: Settings },
+              ].map(({ href, label, icon: Icon }) => (
+                <Link key={href} href={href} aria-label={label} title={label}>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className={cn(
+                      "flex items-center gap-2",
+                      pathname.startsWith(href) && "bg-accent text-accent-foreground"
+                    )}
+                  >
+                    <Icon size={18} />
+                    <span className="hidden md:inline">{label}</span>
+                  </Button>
+                </Link>
+              ))}
+            </div>
           )}
 
           <div className="h-6 w-px bg-border mx-1 hidden sm:block" />
