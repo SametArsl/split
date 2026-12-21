@@ -32,12 +32,12 @@ export function NewGroupDialog({ isGuest }: { isGuest: boolean }) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button className="gap-2 rounded-xl shadow-lg shadow-blue-500/10">
+        <Button className="gap-2 rounded-xl shadow-lg shadow-primary/10">
           <Plus className="h-4 w-4" />
           {t('groups.new_group')}
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[425px] dark:bg-slate-900 dark:border-slate-800 rounded-3xl overflow-hidden">
+      <DialogContent className="sm:max-w-[425px] rounded-3xl overflow-hidden">
         <DialogHeader>
           <DialogTitle className="text-foreground">{t('groups.new_group')}</DialogTitle>
           <DialogDescription className="text-muted-foreground">

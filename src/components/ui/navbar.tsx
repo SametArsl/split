@@ -31,7 +31,7 @@ export function Navbar({ user }: { user: any }) {
             priority
             className="h-9 w-auto group-hover:scale-110 transition-transform duration-300"
           />
-          <span className="text-xl font-extrabold tracking-tighter text-foreground group-hover:text-blue-600 transition-colors duration-300">
+          <span className="text-xl font-extrabold tracking-tighter text-foreground group-hover:text-link transition-colors duration-300">
             FairSplit
           </span>
         </Link>
@@ -63,7 +63,7 @@ export function Navbar({ user }: { user: any }) {
 
           {user ? (
             <form action={logout}>
-              <Button variant="ghost" size="icon" className="text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/20" title={t('common.logout')}>
+              <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive hover:bg-danger-light" title={t('common.logout')}>
                 <LogOut size={20} />
               </Button>
             </form>

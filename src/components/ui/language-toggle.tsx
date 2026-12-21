@@ -41,22 +41,22 @@ export function LanguageToggle() {
         <Button
           variant="outline"
           size="sm"
-          className="h-8 w-12 sm:h-9 sm:w-14 shadow-sm font-bold gap-1 sm:gap-2 px-1 sm:px-2 rounded-xl transition-all hover:bg-slate-100 dark:hover:bg-slate-800"
+          className="h-8 w-12 sm:h-9 sm:w-14 shadow-sm font-bold gap-1 sm:gap-2 px-1 sm:px-2 rounded-xl transition-all hover:bg-muted"
         >
           <Languages className="h-3 w-3 sm:h-4 sm:w-4 text-muted-foreground" />
           <span className="text-[10px] sm:text-xs">{language.toUpperCase()}</span>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-32 rounded-2xl dark:bg-slate-900 dark:border-slate-800 shadow-xl border-slate-200">
+      <DropdownMenuContent align="end" className="w-32 rounded-2xl shadow-xl border-border">
         {languages.map((lang) => (
           <DropdownMenuItem
             key={lang.code}
             onClick={() => setLanguage(lang.code as any)}
-            className="flex items-center justify-between cursor-pointer rounded-xl focus:bg-blue-50 dark:focus:bg-blue-900/20 focus:text-blue-600 dark:focus:text-blue-400 m-1"
+            className="flex items-center justify-between cursor-pointer rounded-xl focus:bg-accent focus:text-link m-1"
           >
             <span className="font-medium">{lang.label}</span>
             {language === lang.code && (
-              <Check className="h-4 w-4 text-blue-500" />
+              <Check className="h-4 w-4 text-link" />
             )}
           </DropdownMenuItem>
         ))}
