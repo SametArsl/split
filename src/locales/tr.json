@@ -31,7 +31,9 @@
         "create_account": "Hesap oluştur",
         "password_hint": "En az 8 karakter kullan.",
         "show_password": "Şifreyi göster",
-        "hide_password": "Şifreyi gizle"
+        "hide_password": "Şifreyi gizle",
+        "invite_pending": "Bir gruba davet edildiniz. Giriş yaptığınızda ya da kayıt olduğunuzda gruba otomatik katılacaksınız.",
+        "check_email": "Hesabınızı onaylamak için e-postanızı kontrol edin, ardından giriş yapın."
     },
     "groups": {
         "title": "Gruplarım",

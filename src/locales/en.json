@@ -31,7 +31,9 @@
         "create_account": "Create account",
         "password_hint": "Use at least 8 characters.",
         "show_password": "Show password",
-        "hide_password": "Hide password"
+        "hide_password": "Hide password",
+        "invite_pending": "You've been invited to a group. Sign in or create an account and you'll join it automatically.",
+        "check_email": "Check your email to confirm your account, then sign in."
     },
     "groups": {
         "title": "My Groups",
